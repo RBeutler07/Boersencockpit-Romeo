@@ -152,7 +152,13 @@ def run_qwen(items, outdir):
     cfg = dict(voices={sp: v["qwen"] for sp, v in VOICES.items()}, jobs=jobs)
     jp = os.path.abspath(f"{outdir}/qwen_jobs.json"); json.dump(cfg, open(jp, "w", encoding="utf-8"), ensure_ascii=False)
     env = dict(os.environ, HF_HUB_OFFLINE="1", PYTHONIOENCODING="utf-8")
-    subprocess.run([py, os.path.join(HERE, "qwen_speak.py"), jp], check=True, env=env)
+    for _ in range(8):   # Neustart, wenn qwen_speak.py wegen Speicher beendet (Cloud: 16 GB, ohne GPU)
+        r = subprocess.run([py, os.path.join(HERE, "qwen_speak.py"), jp], env=env)
+        if r.returncode == 0: break
+        if r.returncode != 75 and not any(not os.path.exists(j["out"]) for j in jobs): break
+    else:
+        raise RuntimeError("Qwen nicht fertig")
+    if any(not os.path.exists(j["out"]) for j in jobs): raise RuntimeError("Qwen: Sätze fehlen")
     res = []
     for j, (t, sp) in zip(jobs, items):
         x = to_pcm(j["out"]); x = compress_pauses(x); x, _ = trim(x, [])

@@ -7,7 +7,7 @@ DAY="${1:?Datum fehlt, z.B. 2026-12-03}"
 PY=python3; "$PY" --version >/dev/null 2>&1 || PY=python
 [ -d poses ] && [ -d parts ] || "$PY" characters.py
 [ -d icons ] || "$PY" icons.py
-rm -rf build
+[ -n "$KEEP_BUILD" ] || rm -rf build
 "$PY" tts.py "skripte/$DAY.py"
 "$PY" render.py build "videos/Boersencockpit $DAY.mp4"
 # Handy-Version (< 30 MB, für die Claude-App auf dem Handy)
