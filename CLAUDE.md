@@ -73,12 +73,19 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
      - Was die Ereignisse von gestern für den heutigen Handelstag bedeuten **könnten**: welche Aktien/Branchen
        Rückenwind haben könnten (CHANCEN) und welche unter Druck geraten könnten (RISIKEN), je 1–3 Stück.
      - Jede Einschätzung muss begründet sein: mit gestrigen Fakten, Vorbörse/Futures/Asien von heute früh oder
-       einer zitierbaren Analysten-/Marktstimme. Nichts erfinden, keine Kursziele, keine eigenen Prozent-Prognosen.
+       einer zitierbaren Analysten-/Marktstimme. Nichts erfinden, keine eigenen Kursziele oder Prozent-Prognosen.
      - Immer als Szenario formulieren ("könnte", "im Fokus", "wenn … dann …"), nie "kaufen"/"verkaufen"/"sicher".
      - Visual: `vis=dict(head="HEUTE IM FOKUS", watch=dict(up=["CYBERSECURITY"], down=["KRYPTO-AKTIEN"]))`
        (Namen GROSS, kurz; Folgezeilen mit erweiterter Liste lassen nur Neues reinploppen).
      - Danach die wichtigsten Termine von heute (Uhrzeit Zürich) und der nächsten Tage.
      - Bulle spricht die Chancen, Bär die Risiken.
+   - **Analysten-Block „Was sagen die Banken?“ (Pflicht, vor dem Ausblick, ca. 50–80 Wörter):** 2–4 wichtige
+     Hoch-/Herabstufungen bzw. Ratings des Tages, immer als Zitat mit Bank und Quelle: „Goldman Sachs stuft Nvidia
+     auf Kaufen hoch, Kursziel 250 Dollar.“ Wenn belegbar auch der Analysten-Konsens (z.B. „von 40 Analysten raten
+     32 zum Kauf“). Visual: `vis=dict(head="NVIDIA: KAUFEN", sub="GOLDMAN · ZIEL 250 $", style="green")`
+     (Kaufen/Buy/Outperform = green, Verkaufen/Sell/Underperform = red, Halten/Neutral = navy).
+     Das Urteil ist immer das der Bank („laut Goldman“, „die UBS sieht …“), nie ein eigenes. Nichts erfinden:
+     jedes Rating und Kursziel braucht eine Quelle (z.B. finanzen.net Analysen, cash.ch, dpa-AFX Analyser, Reuters, MarketBeat).
    - Gesamtlänge ca. 330–400 Wörter (≈ 2–2,5 Min.). Locker, kurze Sätze, kleine Gags zwischen Bulle & Bär.
    - Am Schluss immer "Keine Anlageberatung" (gesprochen + steckt im Outro-Bild).
 4. Starte `./run_daily.sh JJJJ-MM-TT` (dauert ca. 15 Min., davon ~10 Min. Sprachausgabe).
@@ -89,4 +96,5 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
 
 ## Regeln
 - Keine fremden Logos oder Markenfiguren zeichnen, Firmennamen nur als Text.
-- Keine Kauf- oder Verkaufsempfehlungen. Der Ausblick zeigt Szenarien, keine Empfehlungen; "Keine Anlageberatung" bleibt am Schluss.
+- Keine eigenen Kauf- oder Verkaufsempfehlungen. Ratings und Kursziele nur als Zitat einer Bank mit Quelle.
+  Der Ausblick zeigt Szenarien; "Keine Anlageberatung" bleibt am Schluss.
