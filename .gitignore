@@ -1,0 +1,8 @@
+build/
+videos/*.mp4
+stimmproben/
+tts-env/
+__pycache__/
+.env
+handy/video.mp4
+*.pyc
