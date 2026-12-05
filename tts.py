@@ -181,6 +181,15 @@ async def edge_one(text, speaker, out, sem):
     return trim(x, words)
 
 
+def espeak_one(text, speaker, out):
+    """Letzte Notlösung ohne Internet: espeak-ng (Linux). Klingt roboterhaft."""
+    vo = {"bulle": ["-v", "de+m3", "-s", "175", "-p", "55"], "baer": ["-v", "de+m7", "-s", "160", "-p", "25"]}[speaker]
+    subprocess.run(["espeak-ng", *vo, "-w", out + ".wav", text], check=True)
+    x = to_pcm(out + ".wav"); os.remove(out + ".wav")
+    x = compress_pauses(x); x, _ = trim(x, [])
+    return x, estimate_words(x, text)
+
+
 def eleven_one(text, speaker, out, prev, nxt):
     import elevenlabs, time
     v = VOICES[speaker]
@@ -214,7 +223,11 @@ async def synth_all(s, outdir):
             return [await asyncio.to_thread(eleven_one, t, sp, c[0], c[1], c[2]) for (t, sp), c in zip(items, ctx)]
         print("!! ElevenLabs nicht eingerichtet – nehme Edge-TTS"); engine = "edge"
     sem = asyncio.Semaphore(5); lex = load_lexicon()
-    return await asyncio.gather(*[edge_one(apply_lexicon(t, lex), sp, c[0], sem) for (t, sp), c in zip(items, ctx)])
+    try:
+        return await asyncio.gather(*[edge_one(apply_lexicon(t, lex), sp, c[0], sem) for (t, sp), c in zip(items, ctx)])
+    except Exception as e:
+        print(f"!! Edge-TTS fehlgeschlagen ({type(e).__name__}) – nehme espeak-ng", flush=True)
+    return [espeak_one(apply_lexicon(t, lex), sp, c[0]) for (t, sp), c in zip(items, ctx)]
 
 
 async def main(script_path, outdir=os.path.join(HERE, "build")):
