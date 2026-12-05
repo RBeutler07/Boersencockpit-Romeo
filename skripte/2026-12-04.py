@@ -79,6 +79,22 @@ SEGMENTS = [
          show="Bitcoin rutschte zeitweise unter 50'000 Dollar.",
          vis=dict(icon="bitcoin", head="< 50'000 $", style="red", sub="zeitweise am Freitag")),
   ]),
+  # ---------- ANALYSTEN: Was sagen die Banken? (nur Zitate der Banken, mit Quelle) ----------
+  dict(speaker="bulle", bg="boerse", img="stock market trading screens", lines=[
+    dict(say="Was sagen die Banken? Beim Thema Nvidia bleibt Wedbush gelassen.",
+         vis=dict(icon="bank", head="WAS SAGEN DIE BANKEN?")),
+    dict(say="Laut Wedbush bleibt Nvidia auf Outperform, das Kursziel liegt weiter bei zweihundertfünfzig Dollar.",
+         show="Wedbush: Nvidia Outperform, Ziel 250 $",
+         vis=dict(head="NVIDIA: KAUFEN", sub="WEDBUSH · ZIEL 250 $", style="green")),
+  ]),
+  dict(speaker="baer", bg="boerse", img="stock market trading screens", lines=[
+    dict(say="Bei Swiss Re ist die kanadische Bank RBC vorsichtig. Sie sieht die Aktie weiter als Underperform, Kursziel hundertachtundzwanzig Franken.",
+         show="RBC: Swiss Re Underperform, Ziel 128 CHF",
+         vis=dict(head="SWISS RE: VERKAUFEN", sub="RBC · ZIEL 128 CHF", style="red")),
+    dict(say="Und nach Bloomberg-Daten raten fünfzehn Analysten zum Verkauf, nur zwei zum Kauf.",
+         show="Bloomberg via cash.ch: 15 Verkaufen, 6 Halten, 2 Kaufen",
+         vis=dict(head="SWISS RE: 15 × VERKAUFEN", sub="nur 2 × Kaufen · Bloomberg", style="red")),
+  ]),
   # ---------- AUSBLICK: Was heisst das für Montag? (Szenarien, keine Empfehlung) ----------
   dict(speaker="bulle", bg="fed", img="federal reserve building", lines=[
     dict(say="Und was heisst das jetzt für Montag?", vis=dict(icon="magnifier", head="WAS HEISST DAS FÜR MONTAG?")),

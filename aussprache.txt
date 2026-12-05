@@ -178,3 +178,10 @@ Stoxx = Stocks
 GPT = G P T
 Anthropic = Än-thro-pick
 New York Times = Nju Jork Taims
+
+# Analysten-Block 04.12.2026
+Wedbush = Wedbusch
+RBC = Ar Bi Tsi
+Underperform = Anderperform
+Outperform = Autperform
+Bloomberg = Blumberg
