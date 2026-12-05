@@ -79,6 +79,25 @@ SEGMENTS = [
          show="Bitcoin rutschte zeitweise unter 50'000 Dollar.",
          vis=dict(icon="bitcoin", head="< 50'000 $", style="red", sub="zeitweise am Freitag")),
   ]),
+  # ---------- WAS SAGEN DIE BANKEN? (Zitate der Banken, kein eigenes Urteil) ----------
+  dict(speaker="bulle", bg="fed", img="bank building", lines=[
+    dict(say="Was sagen die Banken?", vis=dict(icon="magnifier", head="WAS SAGEN DIE BANKEN?")),
+    dict(say="Goldman Sachs bleibt bei Nvidia auf Kaufen. Kursziel: zweihundertzwanzig Dollar.",
+         show="Goldman Sachs: Nvidia weiter Kaufen, Ziel 220 $.",
+         vis=dict(head="NVIDIA: KAUFEN", sub="GOLDMAN · ZIEL 220 $", style="green")),
+    dict(say="Die Scotiabank stuft Fortinet auf Outperform hoch. Ziel: zweihundertvierzig Dollar. Die Aktie stieg um gut acht Prozent.",
+         show="Scotiabank: Fortinet hoch auf Outperform, Ziel 240 $. Aktie +8 %.",
+         vis=dict(head="FORTINET: KAUFEN", sub="SCOTIABANK · ZIEL 240 $", style="green")),
+  ]),
+  dict(speaker="baer", bg="fed", img="bank building", lines=[
+    dict(say="Bei mir gibts Bremsspuren: Die Deutsche Bank senkt Coca-Cola von Kaufen auf Halten. Ziel: neunundneunzig Dollar.",
+         show="Deutsche Bank: Coca-Cola runter auf Halten, Ziel 99 $.",
+         vis=dict(head="COCA-COLA: HALTEN", sub="DEUTSCHE BANK · ZIEL 99 $", style="navy")),
+    dict(say="Und Baird und Leerink stufen Dexcom auf Halten ab. Baird nennt achtundsiebzig Dollar.",
+         show="Baird & Leerink: Dexcom auf Halten, Baird-Ziel 78 $.",
+         vis=dict(head="DEXCOM: HALTEN", sub="BAIRD · ZIEL 78 $", style="navy")),
+    dict(say="Das Urteil ist immer das der Banken, nicht unseres.", show="Das Urteil ist das der Banken, nicht unseres."),
+  ]),
   # ---------- AUSBLICK: Was heisst das für Montag? (Szenarien, keine Empfehlung) ----------
   dict(speaker="bulle", bg="fed", img="federal reserve building", lines=[
     dict(say="Und was heisst das jetzt für Montag?", vis=dict(icon="magnifier", head="WAS HEISST DAS FÜR MONTAG?")),
