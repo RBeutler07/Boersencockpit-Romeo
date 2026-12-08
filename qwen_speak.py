@@ -16,7 +16,7 @@ import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STIMMEN = os.path.join(HERE, "stimmen")
-BATCH = 6
+BATCH = int(os.environ.get("QWEN_BATCH", 6 if torch.cuda.is_available() else 2))   # CPU: kleinere Pakete, sonst Speicher voll
 TAKES = int(os.environ.get("QWEN_TAKES", 2))
 GEN = dict(temperature=0.7, top_p=0.9, top_k=40, repetition_penalty=1.05,
            subtalker_temperature=0.55, subtalker_top_p=0.85, subtalker_top_k=30)
