@@ -190,3 +190,11 @@ Daimler Truck = Daimler Trakk
 Infineon = Infineon
 Market Perform = Market Pörform
 Outperform = Autpörform
+# 08.12.: Wunsch des Nutzers – diese Namen englisch aussprechen (überschreibt Einträge weiter oben)
+Coinbase = Keun-Bejs
+Broadcom = Brahd-Kahm
+SpaceX = Spejs-Äcks
+Daimler Truck = Daimler Track
+Rating = Rejting
+Ratings = Rejtings
+Infineon = Infinni-on

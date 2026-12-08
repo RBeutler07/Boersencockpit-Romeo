@@ -29,13 +29,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def load_lexicon():
     """aussprache.txt: 'Wort = Aussprache' -> Liste (Regex, Ersatz)"""
-    p = os.path.join(HERE, "aussprache.txt"); lex = []
+    p = os.path.join(HERE, "aussprache.txt"); d = {}
     if os.path.exists(p):
         for line in open(p, encoding="utf-8"):
             line = line.split("#", 1)[0].strip()
             if "=" not in line: continue
             a, b = (x.strip() for x in line.split("=", 1))
-            if a: lex.append((re.compile(r"(?<![\w&])" + re.escape(a) + r"(?![\w&])"), b))
+            if a: d.pop(a, None); d[a] = b   # späterer Eintrag (weiter unten) gewinnt
+    lex = [(re.compile(r"(?<![\w&])" + re.escape(a) + r"(?![\w&])"), b) for a, b in d.items()]
     lex.sort(key=lambda r: -len(r[0].pattern))   # längere Einträge zuerst
     return lex
 
