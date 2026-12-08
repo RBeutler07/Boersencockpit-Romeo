@@ -430,7 +430,7 @@ class Sprites:
 
     def img(self, sp, p, h, sy=1.0, ang=0.0):
         """Pose in Höhe h (Talk-Pose als Referenz), vertikal gestreckt um sy, gedreht um ang Grad (um die Füsse)"""
-        q = (sp, p, int(h / 4) * 4, round(sy, 3), round(ang * 2) / 2)
+        q = (sp, p, round(h), round(sy, 3), 0.0)
         if q in self.cache: return self.cache[q]
         im = self.raw[(sp, p)]; k = q[2] / im.size[1] * (0.96 if p == "shock" else 1.0)   # alle Posen gleich gross
         w, hh = max(1, int(im.size[0] * k / (sy ** 0.5))), max(1, int(im.size[1] * k * sy))
@@ -753,16 +753,16 @@ def main(build=os.path.join(HERE, "build"), out=os.path.join(HERE, "videos/boers
             elif pname != spr_state["p"]: spr_state.update(old=spr_state["p"], p=pname, t0=t)
             hfig = 860 * sc / CAM["wide"][0]                         # Höhe der Talk-Pose in Pixel
             talk = clamp(lvl_s / 0.09)
-            sy = 1 + 0.028 * talk * abs(math.sin(t * 17.0)) + 0.008 * math.sin(t * 2.2)
+            sy = 1 + 0.006 * math.sin(t * 1.8)                       # ruhiges Atmen, kein Zittern
             if li != tilt_li:
                 tilt_from = tilt_from + (tilt_to - tilt_from) * smooth((t - tilt_t0) / 0.35)
-                tilt_to, tilt_t0, tilt_li = float(trng.uniform(-2.5, 2.5)), t, li
-            ang = tilt_from + (tilt_to - tilt_from) * smooth((t - tilt_t0) / 0.35) + 1.2 * talk * math.sin(t * 6.0)
-            hop = 16 * math.sin(math.pi * clamp(lt / 0.24)) if lt >= 0 else 0
+                tilt_to, tilt_t0, tilt_li = 0.0, t, li
+            ang = 0.0                                                 # nicht drehen (wirkt wie Zittern)
+            hop = 8 * math.sin(math.pi * clamp(lt / 0.35)) if lt >= 0 else 0   # sanfter Hüpfer nur am Satzanfang
             sx = slide if sp == "bulle" else -slide
             foot_y = top + hfig - hop
             def put(pn, alpha=1.0):
-                im = spr.img(sp, pn, hfig, sy * squash, ang)
+                im = spr.img(sp, pn, hfig, sy, ang)
                 if alpha < 0.999:
                     im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
                 fr.alpha_composite(im, (int(W / 2 - im.size[0] / 2 + sx), int(foot_y - im.size[1])))
