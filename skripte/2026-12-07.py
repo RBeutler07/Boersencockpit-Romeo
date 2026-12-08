@@ -1,0 +1,120 @@
+# Börsencockpit – Handelstag Montag, 7. Dezember 2026 (Ausblick auf Dienstag, 8. Dezember)
+# Format siehe CLAUDE.md und skripte/2026-12-04.py
+DATE_LABEL = "07.12.2026"
+HOOK = dict(top="MONTAG, 7. DEZEMBER 2026", title=["TESLA −10 %", "NVIDIA WACKELT"], sub="Das war am Montag an der Börse los")
+
+SEGMENTS = [
+  dict(speaker="baer", bg="hook", lines=[
+    dict(say="Guten Morgen! Tesla bricht um zehn Prozent ein – und Nvidia kommt nicht zur Ruhe.",
+         show="Guten Morgen! Tesla −10 % – und Nvidia kommt nicht zur Ruhe."),
+    dict(say="Hier ist der Bär mit dem Börsencockpit. Das war am Montag los."),
+  ]),
+  dict(speaker="baer", bg="boerse", img="new york stock exchange facade", lines=[
+    dict(say="Die Wall Street startet rot in die Woche.", vis=dict(icon="flag_us", head="WALL STREET", sub="Schluss am Montag", style="red")),
+    dict(say="Der S&P 500 fiel um eins Komma null zwei Prozent.", show="S&P 500: −1,02 %",
+         vis=dict(tickers=[("S&P 500", -1.02)])),
+    dict(say="Der Nasdaq verlor eins Komma vier neun Prozent.", show="Nasdaq: −1,49 %",
+         vis=dict(tickers=[("S&P 500", -1.02), ("NASDAQ", -1.49)])),
+    dict(say="Und der Dow Jones null Komma sechs sieben Prozent.", show="Dow Jones: −0,67 %",
+         vis=dict(tickers=[("S&P 500", -1.02), ("NASDAQ", -1.49), ("DOW JONES", -0.67)])),
+  ]),
+  dict(speaker="baer", bg="city", img="electric car charging", lines=[
+    dict(say="Der grosse Verlierer: Tesla. Minus zehn Komma vier Prozent.", show="Der grosse Verlierer: Tesla −10,4 %",
+         vis=dict(icon="chart_down", head="TESLA", pct=-10.4, arrow="down")),
+    dict(say="Der Grund: Die Fusionsgespräche mit SpaceX sind geplatzt. Man wurde sich beim Preis nicht einig.",
+         vis=dict(icon="warning", head="FUSION GEPLATZT", sub="Tesla & SpaceX: keine Einigung", style="red"), pose="magnifier"),
+  ]),
+  dict(speaker="baer", bg="chip", img="computer chip", particles="bits", lines=[
+    dict(say="Nvidia fiel um weitere fünf Komma sieben Prozent.", show="Nvidia −5,7 %",
+         vis=dict(icon="chip", head="NVIDIA", pct=-5.7, arrow="down")),
+    dict(say="Der Quartalsbericht fehlt immer noch, wegen Schwächen bei den internen Kontrollen.",
+         vis=dict(icon="clock", head="BERICHT FEHLT", sub="Schwächen bei internen Kontrollen", style="red")),
+    dict(say="Dazu laufen Untersuchungen, ob Chips nach China gelangt sind. In vier Tagen hat die Aktie sechzehn Prozent verloren.",
+         show="Dazu Untersuchungen zu Chips in China. In 4 Tagen −16 %.",
+         vis=dict(icon="magnifier", head="−16 % IN 4 TAGEN", sub="Exportfragen China", style="red")),
+    dict(say="Auch Micron sackte ab, nach einer Abstufung. Dazu gleich mehr.",
+         vis=dict(icon="chart_down", head="MICRON", sub="nach Abstufung tief im Minus", style="red")),
+  ]),
+  dict(speaker="bulle", bg="coins", img="smartphone apps", lines=[
+    dict(say="Stopp, Bär! Es gab auch Gewinner.", vis=dict(icon="megaphone", head="STOPP, BÄR!", style="green")),
+    dict(say="Meta stieg um fast vier Prozent, dank dem Start einer neuen KI-App in Europa.",
+         show="Meta +4 % – neue KI-App in Europa.",
+         vis=dict(icon="rocket", head="META", pct=3.98, arrow="up")),
+    dict(say="Und Coinbase legte rund acht Prozent zu.", show="Coinbase rund +8 %",
+         vis=dict(icon="bitcoin", head="COINBASE", pct=8.0, arrow="up")),
+  ]),
+  dict(speaker="baer", bg="alps", img="frankfurt skyline", lines=[
+    dict(say="In Europa zog der Chip-Frust ebenfalls runter.", vis=dict(icon="flag_de", head="EUROPA", sub="Chip-Sorgen schwappen rüber", style="red")),
+    dict(say="Der DAX fiel um null Komma vier fünf Prozent auf fünfundzwanzigtausendsiebenhundertneunundneunzig Punkte.",
+         show="DAX −0,45 % auf 25'799 Punkte.",
+         vis=dict(icon="flag_de", head="DAX", pct=-0.45, sub="25'799 Punkte")),
+    dict(say="Schlusslicht: Infineon mit minus drei Komma fünf Prozent.", show="Schlusslicht: Infineon −3,5 %",
+         vis=dict(icon="chip", head="INFINEON", pct=-3.5, arrow="down")),
+  ]),
+  dict(speaker="bulle", bg="alps", img="zurich", lines=[
+    dict(say="Der SMI hielt sich besser: minus null Komma zwei eins Prozent, bei fünfzehntausendeinhundertvierundvierzig Punkten.",
+         show="SMI −0,21 % bei 15'144 Punkten.",
+         vis=dict(icon="flag_ch", head="SMI", pct=-0.21, sub="15'144 Punkte")),
+    dict(say="Und Swiss Re holte einen Teil des Freitagsverlusts zurück.",
+         vis=dict(icon="check", head="SWISS RE", sub="Erholung nach dem Freitag", style="green", arrow="up")),
+  ]),
+  dict(speaker="baer", bg="oil", img="oil refinery", lines=[
+    dict(say="Öl gab rund zwei Prozent nach. Die Rendite der zehnjährigen US-Anleihen liegt bei fünf Komma null eins Prozent.",
+         show="Öl rund −2 %. Rendite 10J US-Anleihen: 5,01 %.",
+         vis=dict(icon="oil", head="ÖL", pct=-2.0, sub="10J-Rendite 5,01 %")),
+    dict(say="Bitcoin pendelt um siebenundvierzigtausend Dollar. Am Samstag war er zeitweise auf rund einundvierzigtausend gefallen.",
+         show="Bitcoin um 47'000 $. Am Samstag zeitweise rund 41'000 $.",
+         vis=dict(icon="bitcoin", head="≈ 47'000 $", sub="Samstag zeitweise ≈ 41'000 $", style="gold")),
+  ]),
+  # ---------- WAS SAGEN DIE BANKEN? (Zitate mit Quelle, kein eigenes Urteil) ----------
+  dict(speaker="bulle", bg="fed", img="bank building columns", lines=[
+    dict(say="Und was sagen die Banken?", vis=dict(icon="magnifier", head="WAS SAGEN DIE BANKEN?")),
+    dict(say="Laut Citigroup bleibt Nvidia auf Kaufen. Das Kursziel sinkt aber auf hundertneunzig Dollar.",
+         show="Citigroup: Nvidia Kaufen, Ziel 190 $ (vorher 240 $).",
+         vis=dict(head="NVIDIA: KAUFEN", sub="CITIGROUP · ZIEL 190 $", style="green")),
+    dict(say="Morgan Stanley bleibt bei Meta auf Übergewichten, Kursziel siebenhundertzwanzig Dollar.",
+         show="Morgan Stanley: Meta Übergewichten, Ziel 720 $.",
+         vis=dict(head="META: ÜBERGEWICHTEN", sub="MORGAN STANLEY · ZIEL 720 $", style="green")),
+    dict(say="Die Deutsche Bank hebt das Kursziel für Daimler Truck auf achtundfünfzig Euro. Rating: Kaufen.",
+         show="Deutsche Bank: Daimler Truck Kaufen, Ziel 58 €.",
+         vis=dict(head="DAIMLER TRUCK: KAUFEN", sub="DEUTSCHE BANK · ZIEL 58 €", style="green")),
+    dict(say="Und Bernstein sieht Infineon weiter auf Outperform, Kursziel zweiundachtzig Euro.",
+         show="Bernstein: Infineon Outperform, Ziel 82 €.",
+         vis=dict(head="INFINEON: OUTPERFORM", sub="BERNSTEIN · ZIEL 82 €", style="green")),
+  ]),
+  dict(speaker="baer", bg="fed", img="bank building columns", lines=[
+    dict(say="Ich hab auch eine: Bernstein stuft Micron auf Market Perform ab, also Halten. Das Kursziel fällt von dreizehnhundert auf siebenhundertsechzig Dollar.",
+         show="Bernstein: Micron auf Market Perform (Halten), Ziel 760 $ statt 1'300 $.",
+         vis=dict(head="MICRON: HALTEN", sub="BERNSTEIN · ZIEL 760 $", style="navy")),
+  ]),
+  # ---------- AUSBLICK: Was heisst das für heute? (Szenarien, keine Empfehlung) ----------
+  dict(speaker="bulle", bg="fed", img="tokyo skyline night", lines=[
+    dict(say="Und was heisst das für heute?", vis=dict(icon="magnifier", head="WAS HEISST DAS FÜR HEUTE?")),
+    dict(say="Asien hat sich heute früh grösstenteils erholt, und die Nasdaq-Futures steigen.",
+         show="Asien heute früh grösstenteils erholt, Nasdaq-Futures im Plus.",
+         vis=dict(head="HEUTE IM FOKUS", watch=dict(up=["TECH-ERHOLUNG?"], down=[]))),
+    dict(say="Wenn das hält, könnte Meta nach dem KI-Start in Europa weiter im Fokus stehen. Und Daimler Truck nach dem höheren Kursziel.",
+         show="Wenn das hält: Meta im Fokus. Und Daimler Truck nach höherem Kursziel.",
+         vis=dict(head="HEUTE IM FOKUS", watch=dict(up=["TECH-ERHOLUNG?", "META", "DAIMLER TRUCK"], down=[]))),
+  ]),
+  dict(speaker="baer", bg="fed", img="federal reserve building", lines=[
+    dict(say="Die Risiken: Nvidia bleibt unter Druck, solange der Bericht fehlt. Das könnte auch Infineon belasten.",
+         show="Risiken: Nvidia, solange der Bericht fehlt – und damit auch Infineon.",
+         vis=dict(head="HEUTE IM FOKUS", watch=dict(up=["TECH-ERHOLUNG?", "META", "DAIMLER TRUCK"], down=["NVIDIA", "INFINEON"]))),
+    dict(say="Und Tesla, nach dem Fusions-Aus mit SpaceX.",
+         vis=dict(head="HEUTE IM FOKUS", watch=dict(up=["TECH-ERHOLUNG?", "META", "DAIMLER TRUCK"], down=["NVIDIA", "INFINEON", "TESLA"]))),
+    dict(say="Die Termine: Am Mittwoch um zwanzig Uhr entscheidet die Fed. Erwartet wird eine Zinserhöhung um einen Viertelprozentpunkt.",
+         show="Mittwoch 20:00: Zinsentscheid der Fed – erwartet +0,25 Prozentpunkte.",
+         vis=dict(icon="calendar", head="MITTWOCH 20:00", sub="Zinsentscheid der Fed")),
+    dict(say="Und am Donnerstag kommen die US-Inflationsdaten.",
+         show="Donnerstag: US-Inflationsdaten.",
+         vis=dict(icon="calendar", head="DONNERSTAG", sub="US-Inflation (CPI)")),
+  ]),
+  dict(speaker="bulle", bg="outro", lines=[
+    dict(say="Das war das Börsencockpit. Der Bulle sagt: rauf!", show="Das war das Börsencockpit. "),
+  ]),
+  dict(speaker="baer", bg="outro", lines=[
+    dict(say="Und der Bär sagt: Vorsicht! Das ist keine Anlageberatung. Bis morgen früh.",
+         show="Und der Bär sagt: Vorsicht! Keine Anlageberatung. Bis morgen früh."),
+  ]),
+]

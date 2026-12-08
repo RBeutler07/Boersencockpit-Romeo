@@ -178,3 +178,15 @@ Stoxx = Stocks
 GPT = G P T
 Anthropic = Än-thro-pick
 New York Times = Nju Jork Taims
+
+# 08.12.2026
+SpaceX = Spejs-Ex
+Micron = Maikron
+Coinbase = Koinbeis
+Citigroup = Sitigrup
+Morgan Stanley = Morgan Stänli
+Bernstein = Bernstein
+Daimler Truck = Daimler Trakk
+Infineon = Infineon
+Market Perform = Market Pörform
+Outperform = Autpörform
