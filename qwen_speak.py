@@ -69,6 +69,14 @@ def main(path):
                 for k, (j, w) in enumerate(zip(chunk, wavs)):
                     sc = clarity(w, sr, j["text"])
                     if sc > best[k][0]: best[k] = (sc, w, sr)
+            for k, j in enumerate(chunk):   # Gebrabbel/abgeschnitten (Längenstrafe) → einzeln bis zu 3× neu
+                for _ in range(3):
+                    if best[k][0] > 0.25: break
+                    cap1 = int(12 * len(j["text"]) / 7) + 60
+                    w1, sr1 = m.generate_voice_clone(text=[j["text"]], language=["German"], voice_clone_prompt=prompts[sp],
+                                                     max_new_tokens=cap1, **GEN)
+                    sc = clarity(w1[0], sr1, j["text"])
+                    if sc > best[k][0]: best[k] = (sc, w1[0], sr1)
             for j, (sc, w, r) in zip(chunk, best):
                 sf.write(j["out"], np.asarray(w, np.float32), r)
             print(f"  {sp}: {min(i + BATCH, len(jobs))}/{len(jobs)} Sätze, Klarheit {np.mean([b[0] for b in best]):.2f} "
