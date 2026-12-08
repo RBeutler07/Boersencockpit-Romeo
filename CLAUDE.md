@@ -34,7 +34,7 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
   (github.com/davidepalazzo/ticker-logos), sonst Simple Icons (`si:<slug>`, simpleicons.org). Fertige Logos liegen in `logos/`.
   Neue Firma: Zeile unten in `logos.txt` ergänzen (`Rheinmetall = si:rheinmetall` nur wenn es den Slug gibt; Test: `python3 logos.py Name`).
   Gibt es kein Logo, zeigt das Video automatisch nur den Namen.
-- `run_daily.sh`: kompletter Tagesablauf (Video + `_handy.mp4` < 30 MB + `_web.mp4` < 19 MB für den Handy-Link)
+- `run_daily.sh`: kompletter Tagesablauf (Video + `_handy.mp4` < 30 MB + `_web.mp4` < 16 MB für Handy-Link und Artifact-Seite)
 - `handy_seite.py`: baut `handy/index.html` + `handy/video.mp4`; das wird als private Claude-Artifact-Seite
   neu veröffentlicht (Slug/Version in `handy/artifact.json`), damit der Nutzer das Video am Handy anschauen kann.
 - Automatik: geplante Aufgabe "Börsencockpit – Video am Morgen" läuft in der **Claude-Cloud** (PC darf aus sein),

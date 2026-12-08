@@ -13,7 +13,7 @@ WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samsta
 def main(day):
     import datetime
     d = datetime.date.fromisoformat(day)
-    src = os.path.join(HERE, "videos", f"Boersencockpit {day}_handy.mp4")
+    src = os.path.join(HERE, "videos", f"Boersencockpit {day}_web.mp4")
     if not os.path.exists(src):
         sys.exit(f"Handy-Video fehlt: {src}")
     os.makedirs(OUT, exist_ok=True)
