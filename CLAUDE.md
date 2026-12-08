@@ -23,10 +23,17 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
 - Jeden Tag anderer Look (aus dem Datum): Farbpalette, Hook-Verlauf, Fotos, Hintergrundstil (blass/Skizze),
   Reihenfolge der Übergänge (Blende, Schieben, Zoom, Wisch), Tempo des Beats. Figuren und gelbes Wort bleiben gleich (keine Untertitel unten).
   Render mit 60 fps (`FPS=30` für schnellere Vorschau, `FOTOS=0` ohne Fotos).
-- `run_daily.sh`: kompletter Tagesablauf (Video + `_handy.mp4` < 30 MB fürs Handy)
+- `logos.py` + `logos.txt`: **echte Firmenlogos** (Wunsch des Nutzers, wie im Eulen-Vorbild). US-Titel über den Ticker
+  (github.com/davidepalazzo/ticker-logos), sonst Simple Icons (`si:<slug>`, simpleicons.org). Fertige Logos liegen in `logos/`.
+  Neue Firma: Zeile unten in `logos.txt` ergänzen (`Rheinmetall = si:rheinmetall` nur wenn es den Slug gibt; Test: `python3 logos.py Name`).
+  Gibt es kein Logo, zeigt das Video automatisch nur den Namen.
+- `run_daily.sh`: kompletter Tagesablauf (Video + `_handy.mp4` < 30 MB + `_web.mp4` < 19 MB für den Handy-Link)
 - `handy_seite.py`: baut `handy/index.html` + `handy/video.mp4`; das wird als private Claude-Artifact-Seite
   neu veröffentlicht (Slug/Version in `handy/artifact.json`), damit der Nutzer das Video am Handy anschauen kann.
-- Automatik: geplante Aufgabe "boersencockpit-morgen" in der Claude-App, Di–Sa 05:00 (PC muss an und wach sein).
+- Automatik: geplante Aufgabe "Börsencockpit – Video am Morgen" läuft in der **Claude-Cloud** (PC darf aus sein),
+  Di–Sa ab 00:17 Zürich, damit das Video sicher vor 06:00 fertig ist – immer mit 60 fps.
+- Stimme: `qwen_speak.py` spricht jeden Satz 2× mit ruhigen Einstellungen und nimmt die sauberere Aufnahme
+  (`QWEN_TAKES=1` schaltet das ab). So klingt die Cloud-CPU-Version wie die PC-Version vom 4.12.
 
 ## Tagesablauf (wenn du mit "Mach das Börsencockpit für heute" gestartet wirst)
 1. Bestimme den letzten Handelstag (Montag → Freitag davor). Datum im Format JJJJ-MM-TT.
@@ -62,6 +69,11 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
        `sub` (Zusatzzeile), `pct` (Prozent-Badge, rot/grün), `arrow` ("up"/"down"),
        oder `tickers=[("S&P 500", 0.06), ("NASDAQ", 0.34)]` (Kurs-Badges; nachfolgende Zeilen mit derselben
        Liste + neuem Eintrag lassen nur den neuen reinploppen). Ohne `vis` bleibt das letzte Visual stehen.
+     - **Logo-Raster wie im Vorbild:** Firmen in `tickers` bekommen automatisch Logo-Kacheln (Logo, Name, Prozent).
+       Nutze das oft: z.B. Index + 4–7 Einzelaktien einer Branche, alle mit Prozent vom Handelstag
+       (`tickers=[("Nasdaq 100", -2.0), ("Nvidia", -8.11), ("AMD", -8.15), ("Micron", -7.67)]`), max. 8 Einträge.
+       Für eine einzelne Firma: `vis=dict(logo="Tesla", head="TESLA", pct=-10.4)` (Logo statt Symbol).
+       Optional dritter Wert = Logo-Schlüssel: `("Siemens", 0.8, "si:siemens")`.
    - Das gerade gesprochene Wort erscheint automatisch gelb über dem Kopf der Figur.
    - Die Figur hält automatisch passende Gegenstände (aus Stichwörtern im Satz bzw. dem Symbol): Bericht → Blatt,
      Zeitung/Journal → Zeitung, Blockchain → Kette, Anhörung/Senat → Richterhammer, Interview/TV → Kamera,
@@ -95,6 +107,7 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
 7. Lege eine kurze Quellenliste nach `videos/JJJJ-MM-TT_quellen.md` (auch für jede Aussage im Ausblick).
 
 ## Regeln
-- Keine fremden Logos oder Markenfiguren zeichnen, Firmennamen nur als Text.
+- Firmenlogos nur über `logos.py` (echte Logos zur Kennzeichnung der Firma in der Nachricht). Keine fremden
+  Markenfiguren/Maskottchen, keine Logos selbst nachzeichnen.
 - Keine eigenen Kauf- oder Verkaufsempfehlungen. Ratings und Kursziele nur als Zitat einer Bank mit Quelle.
   Der Ausblick zeigt Szenarien; "Keine Anlageberatung" bleibt am Schluss.

@@ -5,8 +5,9 @@
 - Ton: Stimme + Hintergrund-Beat (geduckt) + Soundeffekte, Stereo
 Aufruf: python render.py build "videos/Boersencockpit 2026-12-03.mp4"
 """
-import hashlib, json, math, os, subprocess, sys, wave
+import hashlib, json, re, math, os, subprocess, sys, wave
 import numpy as np
+import logos
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import sfx, bilder
 
@@ -191,6 +192,11 @@ def icon(name, size):
     return _icons[k]
 
 
+NUMWORD = re.compile(r"(null|komma|und|ein|eins|eine|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|dreissig|"
+                     r"vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig|hundert|tausend|zehntausend|zig|zehn)+")
+FILLER = set("""der die das den dem des ein eine einen einem einer eines und oder aber ist sind war waren hat haben hatte
+zu zur zum im in ins am an auf aus mit von vom vor für bei bis es er sie wir ich man so auch noch nur um als wie ob dass doch wird
+werden wurde nicht kein keine sich sein seine ihre ihr uns da dann denn schon mal prozent punkte punkten""".split())
 HEAD_COL = dict(navy=INK, red=RED, green=GREEN, gold="gold")
 
 
@@ -227,36 +233,60 @@ def build_vis(v, prev):
                 yy += 96
         return els
     if v.get("tickers"):
-        prev_names = [n for n, _ in (prev or {}).get("tickers", [])] if prev else []
+        prev_names = [t[0] for t in (prev or {}).get("tickers", [])] if prev else []
         items = []
-        for name, val in v["tickers"]:
-            nm = text_img(name, fit_font(name, ANTON, 92, 460), INK)
-            bd = badge(val, 60)
-            w = max(nm.size[0], bd.size[0]); h = nm.size[1] + bd.size[1] - 6
-            it = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-            it.alpha_composite(nm, ((w - nm.size[0]) // 2, 0)); it.alpha_composite(bd, ((w - bd.size[0]) // 2, nm.size[1] - 6))
+        n_items = len(v["tickers"])
+        lgs = [logos.get(t[2] if len(t) > 2 else t[0], 104) for t in v["tickers"]]
+        grid = n_items > 3 or any(l is not None for l in lgs)
+        for t, lg in zip(v["tickers"], lgs):
+            name, val = t[0], t[1]
+            if grid:   # einheitliche Kacheln wie im Vorbild: Logo (oder Indexname gross), Name, Prozent
+                cw, chh = 236, 252
+                it = Image.new("RGBA", (cw, chh), (0, 0, 0, 0)); idr = ImageDraw.Draw(it)
+                idr.rounded_rectangle([4, 8, cw - 1, chh - 1], 22, fill=(60, 40, 90, 40))
+                idr.rounded_rectangle([0, 0, cw - 5, chh - 9], 22, fill="white")
+                if lg is not None:
+                    it.alpha_composite(lg, ((cw - 4 - lg.size[0]) // 2, 12))
+                    nm = text_img(name, fit_font(name, INTER_XB, 30, cw - 30), INK)
+                else:
+                    big = text_img(name, fit_font(name, ANTON, 64, cw - 28), INK)
+                    it.alpha_composite(big, ((cw - 4 - big.size[0]) // 2, 12 + (104 - big.size[1]) // 2))
+                    nm = None
+                if nm is not None: it.alpha_composite(nm, ((cw - 4 - nm.size[0]) // 2, 120))
+                bd = badge(val, 44)
+                it.alpha_composite(bd, ((cw - 4 - bd.size[0]) // 2, chh - 9 - bd.size[1] - 8))
+            else:
+                nm = text_img(name, fit_font(name, ANTON, 92, 460), INK)
+                bd = badge(val, 60)
+                w = max(nm.size[0], bd.size[0]); h = nm.size[1] + bd.size[1] - 6
+                it = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+                it.alpha_composite(nm, ((w - nm.size[0]) // 2, 0)); it.alpha_composite(bd, ((w - bd.size[0]) // 2, nm.size[1] - 6))
             items.append((it, name, val))
         # Reihen à max. 1000 px
+        gap = 18 if grid else 40
         rows, row, rw = [], [], 0
         for it in items:
-            if row and rw + it[0].size[0] + 40 > 1000: rows.append(row); row, rw = [], 0
-            row.append(it); rw += it[0].size[0] + 40
+            if row and (rw + it[0].size[0] + gap > 1040 or (grid and len(row) == 4)): rows.append(row); row, rw = [], 0
+            row.append(it); rw += it[0].size[0] + gap
         rows.append(row)
-        y = 360 if len(rows) == 1 else 250
+        y = (360 if len(rows) == 1 else 250) if not grid else (300 if len(rows) == 1 else 175)
         k = 0
         for r in rows:
-            tw = sum(i[0].size[0] for i in r) + 40 * (len(r) - 1); x = (W - tw) / 2
+            tw = sum(i[0].size[0] for i in r) + gap * (len(r) - 1); x = (W - tw) / 2
             rh = max(i[0].size[1] for i in r)
             for it, name, val in r:
                 new = name not in prev_names
                 els.append(dict(img=it, cx=x + it.size[0] / 2, cy=y + rh / 2, delay=(0.12 * k) if new else -9,
                                 sfx=("ding" if val >= 0 else "bwomp") if new else None))
                 if new: k += 1
-                x += it.size[0] + 40
-            y += rh + 50
+                x += it.size[0] + gap
+            y += rh + (16 if grid else 50)
         return els
     y = 190
-    if v.get("icon"):
+    lg = logos.get(v["logo"], 230) if v.get("logo") else None
+    if lg is not None:
+        els.append(dict(img=lg, cx=W / 2, cy=y + 120, delay=0, sfx="pop", float=True)); y += 252
+    elif v.get("icon"):
         ic = icon(v["icon"], 240)
         s = "coin" if v["icon"] in ("bitcoin", "coin", "coins", "moneybag", "gold") else "pop"
         els.append(dict(img=ic, cx=W / 2, cy=y + 120, delay=0, sfx=s, float=True)); y += 252
@@ -719,8 +749,9 @@ def main(build=os.path.join(HERE, "build"), out=os.path.join(HERE, "videos/boers
         # ---- Gesprochenes Wort gelb über dem Kopf ----
         wnow = None
         for a, b, wd in L["words"]:
-            if a <= t: wnow = (a, wd)
-            else: break
+            if a > t: break
+            lw = wd.strip(".,!?:;–-\"'„“").lower()
+            if not (NUMWORD.fullmatch(lw) or lw in FILLER): wnow = (a, wd)   # Zahlen-/Füllwörter: altes Wort bleiben lassen
         if wnow and t <= L["end"] + 0.05:
             if wnow[1] != cur_word or abs(wnow[0] - word_t0) > 1e-6: cur_word, word_t0 = wnow[1], wnow[0]
             txt = cur_word.strip(".,!?:;–-\"'„“").upper()

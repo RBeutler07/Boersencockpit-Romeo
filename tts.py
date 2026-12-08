@@ -152,7 +152,12 @@ def run_qwen(items, outdir):
     cfg = dict(voices={sp: v["qwen"] for sp, v in VOICES.items()}, jobs=jobs)
     jp = os.path.abspath(f"{outdir}/qwen_jobs.json"); json.dump(cfg, open(jp, "w", encoding="utf-8"), ensure_ascii=False)
     env = dict(os.environ, HF_HUB_OFFLINE="1", PYTHONIOENCODING="utf-8")
-    subprocess.run([py, os.path.join(HERE, "qwen_speak.py"), jp], check=True, env=env)
+    for attempt in range(3):   # bei Abbruch (z.B. Speicher) neu starten; fertige Sätze werden übersprungen
+        r = subprocess.run([py, os.path.join(HERE, "qwen_speak.py"), jp], env=env)
+        if r.returncode == 0 and all(os.path.exists(j["out"]) for j in jobs): break
+        print(f"!! Qwen-Lauf {attempt + 1} abgebrochen – starte neu", flush=True)
+    else:
+        raise RuntimeError("Qwen hat nicht alle Sätze gesprochen")
     res = []
     for j, (t, sp) in zip(jobs, items):
         x = to_pcm(j["out"]); x = compress_pauses(x); x, _ = trim(x, [])

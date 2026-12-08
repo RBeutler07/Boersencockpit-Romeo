@@ -6,3 +6,5 @@ __pycache__/
 .env
 handy/video.mp4
 *.pyc
+node_modules/
+package*.json
