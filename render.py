@@ -405,6 +405,43 @@ S0 = 1.6   # Teile werden einmal auf die grösste Kamera-Stufe skaliert, dann pr
 DEFAULT_MOOD = dict(bulle="cool", baer="worried")
 
 
+class Sprites:
+    """Profi-Figuren aus figuren/<sp>_<pose>.png (Bild-KI, hochskaliert). Posen: talk, idle, point, thumb_up, thumb_down, shock.
+    Sprechen = leichtes Wippen/Strecken im Takt der Stimme; Posen blenden weich über. FIGUREN=alt nimmt die alten Figuren."""
+    POSES = ("talk", "idle", "point", "thumb_up", "thumb_down", "shock")
+    PROP_ICON = dict(coin="bitcoin", chip="chip", goldbar="gold", barrel="oil", money="moneybag", phone="phone", megaphone="megaphone",
+                     magnifier="magnifier", calendar="calendar", newspaper="news", paper="news", gavel="bank", chart_up="chart_up",
+                     chart_down="chart_down", camera="people", chain="lock")
+    def __init__(self):
+        self.dir = os.path.join(HERE, "figuren")
+        self.ok = os.environ.get("FIGUREN") != "alt" and all(
+            os.path.exists(os.path.join(self.dir, f"{sp}_{p}.png")) for sp in ("bulle", "baer") for p in self.POSES)
+        self.raw = {}; self.cache = {}
+        if self.ok:
+            for sp in ("bulle", "baer"):
+                for p in self.POSES: self.raw[(sp, p)] = Image.open(os.path.join(self.dir, f"{sp}_{p}.png")).convert("RGBA")
+            self.ref = self.raw[("bulle", "talk")].size[1]
+
+    @staticmethod
+    def pose_for(gest, mood, shock, speaking):
+        if shock or mood == "surprised" and gest in ("point",): return "shock"
+        if gest in ("thumb_up", "thumb_down", "point"): return gest
+        return "talk" if speaking else "idle"
+
+    def img(self, sp, p, h, sy=1.0, ang=0.0):
+        """Pose in Höhe h (Talk-Pose als Referenz), vertikal gestreckt um sy, gedreht um ang Grad (um die Füsse)"""
+        q = (sp, p, int(h / 4) * 4, round(sy, 3), round(ang * 2) / 2)
+        if q in self.cache: return self.cache[q]
+        im = self.raw[(sp, p)]; k = q[2] / im.size[1] * (0.96 if p == "shock" else 1.0)   # alle Posen gleich gross
+        w, hh = max(1, int(im.size[0] * k / (sy ** 0.5))), max(1, int(im.size[1] * k * sy))
+        im = im.resize((w, hh), Image.BILINEAR)
+        if abs(q[4]) > 0.01:
+            im = im.rotate(q[4], resample=Image.BILINEAR, expand=True, center=(w / 2, hh))
+        if len(self.cache) > 400: self.cache.clear()
+        self.cache[q] = im
+        return im
+
+
 class Figure:
     """Figur aus Teilen. Teile werden pro Kamera-Stufe einmal skaliert; gedrehte Köpfe werden zwischengespeichert."""
     def __init__(self):
@@ -627,6 +664,8 @@ def main(build=os.path.join(HERE, "build"), out=os.path.join(HERE, "videos/boers
     word_font = F(ANTON, 72)
     cur_seg, last_fr, trans, n_trans, TD = None, None, None, 0, 0.38
     fig = Figure()
+    spr = Sprites()
+    spr_state = dict(p=None, old=None, t0=0.0, quiet=0.0)
     lvl_s, mstate, m_since = 0.0, 0, 99
     g_cur, g_old, g_t0, g_sp = None, None, -9.0, None
     tilt_from, tilt_to, tilt_t0, tilt_li = 0.0, 0.0, 0.0, -1
@@ -705,7 +744,43 @@ def main(build=os.path.join(HERE, "build"), out=os.path.join(HERE, "videos/boers
         changed = L["seg"] == 0 or segs[L["seg"] - 1]["speaker"] != sp
         slide = (1 - back_out(seg_t / 0.45)) * 800 if changed and seg_t < 0.5 else 0
         squash = 1 + 0.03 * math.sin(math.pi * clamp(lt / 0.22)) if lt >= 0 else 1   # kleiner Hüpfer bei neuem Satz
-        if fig.ok:
+        if spr.ok:
+            speaking = lvl_s >= 0.02
+            spr_state["quiet"] = 0.0 if speaking else spr_state["quiet"] + 1 / FPS
+            mood = L["mood"] if lt < (L["end"] - L["start"]) + 0.3 else DEFAULT_MOOD[sp]
+            pname = Sprites.pose_for(L["gest"], mood, L["shock"] and 0 <= lt < 1.6, spr_state["quiet"] < 0.7)
+            if spr_state.get("sp") != sp: spr_state.update(sp=sp, p=pname, old=None, t0=t)
+            elif pname != spr_state["p"]: spr_state.update(old=spr_state["p"], p=pname, t0=t)
+            hfig = 860 * sc / CAM["wide"][0]                         # Höhe der Talk-Pose in Pixel
+            talk = clamp(lvl_s / 0.09)
+            sy = 1 + 0.028 * talk * abs(math.sin(t * 17.0)) + 0.008 * math.sin(t * 2.2)
+            if li != tilt_li:
+                tilt_from = tilt_from + (tilt_to - tilt_from) * smooth((t - tilt_t0) / 0.35)
+                tilt_to, tilt_t0, tilt_li = float(trng.uniform(-2.5, 2.5)), t, li
+            ang = tilt_from + (tilt_to - tilt_from) * smooth((t - tilt_t0) / 0.35) + 1.2 * talk * math.sin(t * 6.0)
+            hop = 16 * math.sin(math.pi * clamp(lt / 0.24)) if lt >= 0 else 0
+            sx = slide if sp == "bulle" else -slide
+            foot_y = top + hfig - hop
+            def put(pn, alpha=1.0):
+                im = spr.img(sp, pn, hfig, sy * squash, ang)
+                if alpha < 0.999:
+                    im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
+                fr.alpha_composite(im, (int(W / 2 - im.size[0] / 2 + sx), int(foot_y - im.size[1])))
+                return im
+            kf = smooth((t - spr_state["t0"]) / 0.14)
+            if spr_state["old"] and kf < 1: put(spr_state["old"], 1 - kf)
+            cur = put(spr_state["p"], kf if spr_state["old"] and kf < 1 else 1.0)
+            # Gegenstand zum Thema schwebt neben der Figur
+            ic = Sprites.PROP_ICON.get(L["gest"])
+            if ic and lt >= 0 and not slide and segs[L["seg"]]["bg"] not in ("hook", "outro"):
+                ki = back_out(clamp(lt / 0.35)); sz = int(170 * sc / CAM["wide"][0] * max(0.05, ki))
+                if sz > 8:
+                    side = 1   # freie Hand (Mikrofon ist links im Bild)
+                    fr.alpha_composite(icon(ic, sz), (int(W / 2 + side * (cur.size[0] * 0.48 + 40) - sz / 2 + sx),
+                                                      int(foot_y - hfig * 0.62 + 10 * math.sin(t * 3) - sz / 2)))
+            d = ImageDraw.Draw(fr)
+            head_y = foot_y - hfig * 1.0 + 10
+        elif fig.ok:
             hop = 14 * math.sin(math.pi * clamp(lt / 0.24)) if lt >= 0 else 0
             bob = math.sin(t * 2.2) * 5
             # Geste wechselt weich (Überblendung), Kopf neigt sich pro Satz leicht anders und nickt beim Sprechen

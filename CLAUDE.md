@@ -8,6 +8,11 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
 - `characters.py`: zeichnet die Figuren als SVG und erzeugt `poses/*.png` (einmalig: `python3 characters.py`)
   und `parts/*.png`: Figur in Teilen (Körper, Kopf mit Ausdruck cool/happy/surprised bzw. worried/…, Arm mit Geste
   oder Gegenstand). Der Kopf nickt/neigt sich beim Sprechen, Gesten wechseln weich.
+- `figuren/<bulle|baer>_<pose>.png`: **Profi-Figuren** (vom Nutzer mit Bild-KI erstellt, mit `figuren_upscale.py`
+  per Real-ESRGAN 4× hochskaliert). Posen: talk, idle, point, thumb_up, thumb_down, shock. Werden automatisch statt der
+  alten SVG-Figuren genommen (`FIGUREN=alt` = alte Figuren). Die Pose kommt aus `pose=`/Stimmung der Zeile
+  (thumb_up/thumb_down/point direkt, Schreck → shock, sonst talk; Sprechpause → idle). Gegenstände (`pose=coin` usw.)
+  schweben als Symbol neben der freien Hand. Bär-Krawatte = rot, Bulle-Krawatte = grün. Ordner nie löschen.
 - `icons.py`: eigene Comic-Symbole → `icons/*.png` (einmalig). Liste: `python3 icons.py`
 - `skripte/JJJJ-MM-TT.py`: Tagesskript (Format siehe `skripte/2026-12-03.py`)
 - `tts.py`: Sprachspur → `build/voice.wav` + `build/timeline.json`. Standard: **Qwen3-TTS** (gratis, lokal, GPU),
