@@ -13,6 +13,8 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
   alten SVG-Figuren genommen (`FIGUREN=alt` = alte Figuren). Die Pose kommt aus `pose=`/Stimmung der Zeile
   (thumb_up/thumb_down/point direkt, Schreck → shock, sonst talk; Sprechpause → idle). Gegenstände (`pose=coin` usw.)
   schweben als Symbol neben der freien Hand. Bär-Krawatte = rot, Bulle-Krawatte = grün. Ordner nie löschen.
+  `<sp>_<pose>_m0.png` = gleiche Pose mit geschlossenem Mund (nur Mundpartie aus dem deckungsgleichen Gemini-Blatt
+  übernommen) → Mund geht im Silbentakt auf/zu. Schreck-Pose bleibt offen.
 - `icons.py`: eigene Comic-Symbole → `icons/*.png` (einmalig). Liste: `python3 icons.py`
 - `skripte/JJJJ-MM-TT.py`: Tagesskript (Format siehe `skripte/2026-12-03.py`)
 - `tts.py`: Sprachspur → `build/voice.wav` + `build/timeline.json`. Standard: **Qwen3-TTS** (gratis, lokal, GPU),

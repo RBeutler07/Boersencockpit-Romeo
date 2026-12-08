@@ -419,7 +419,10 @@ class Sprites:
         self.raw = {}; self.cache = {}
         if self.ok:
             for sp in ("bulle", "baer"):
-                for p in self.POSES: self.raw[(sp, p)] = Image.open(os.path.join(self.dir, f"{sp}_{p}.png")).convert("RGBA")
+                for p in self.POSES:
+                    self.raw[(sp, p)] = Image.open(os.path.join(self.dir, f"{sp}_{p}.png")).convert("RGBA")
+                    m0 = os.path.join(self.dir, f"{sp}_{p}_m0.png")      # gleiche Pose mit geschlossenem Mund (Mundbewegung)
+                    if os.path.exists(m0): self.raw[(sp, p + "_m0")] = Image.open(m0).convert("RGBA")
             self.ref = self.raw[("bulle", "talk")].size[1]
 
     @staticmethod
@@ -432,7 +435,7 @@ class Sprites:
         """Pose in Höhe h (Talk-Pose als Referenz), vertikal gestreckt um sy, gedreht um ang Grad (um die Füsse)"""
         q = (sp, p, round(h), round(sy, 3), 0.0)
         if q in self.cache: return self.cache[q]
-        im = self.raw[(sp, p)]; k = q[2] / im.size[1] * (0.96 if p == "shock" else 1.0)   # alle Posen gleich gross
+        im = self.raw[(sp, p)]; k = q[2] / im.size[1] * (0.96 if p.startswith("shock") else 1.0)   # alle Posen gleich gross
         w, hh = max(1, int(im.size[0] * k / (sy ** 0.5))), max(1, int(im.size[1] * k * sy))
         im = im.resize((w, hh), Image.BILINEAR)
         if abs(q[4]) > 0.01:
@@ -544,6 +547,10 @@ def main(build=os.path.join(HERE, "build"), out=os.path.join(HERE, "videos/boers
     if os.environ.get("MAXSEC"): voice = voice[: int(float(os.environ["MAXSEC"]) * sr)]; dur = len(voice) / sr; nfr = int(dur * FPS)  # Vorschau
     rms = np.array([np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2) + 1e-9) for i in range(nfr)])
     rms = np.convolve(rms, [0.25, 0.5, 0.25], "same")
+    # Silben-Hüllkurve relativ zum Sprechpegel der letzten ~0,6 s (für Mund auf/zu)
+    from scipy.ndimage import maximum_filter1d
+    ref = np.maximum(maximum_filter1d(rms, size=max(3, int(FPS * 0.4))), 1e-4)
+    syl = rms / ref
     segs = tl["segments"]
 
     # ---- Tagesstil: jeden Tag andere Farben, Bilder, Übergänge, Beat ----
@@ -736,7 +743,8 @@ def main(build=os.path.join(HERE, "build"), out=os.path.join(HERE, "videos/boers
         prev_cam_sc = sc
         lvl = rms[fi] if fi < len(rms) else 0
         lvl_s += (lvl - lvl_s) * (0.55 if lvl > lvl_s else 0.22)          # weich nachgeführt
-        want = 0 if lvl_s < 0.018 else (1 if lvl_s < 0.07 else 2)
+        sv = syl[fi] if fi < len(syl) else 0
+        want = 0 if (lvl < 0.012 or sv < 0.62) else (1 if sv < 0.8 else 2)
         m_since += 1
         if want != mstate and m_since >= max(2, FPS // 20): mstate, m_since = want, 0   # Mund flackert nicht
         m = mstate
@@ -762,6 +770,7 @@ def main(build=os.path.join(HERE, "build"), out=os.path.join(HERE, "videos/boers
             sx = slide if sp == "bulle" else -slide
             foot_y = top + hfig - hop
             def put(pn, alpha=1.0):
+                if m == 0 and (sp, pn + "_m0") in spr.raw: pn = pn + "_m0"     # Mund zu (Sprechpause zwischen Silben)
                 im = spr.img(sp, pn, hfig, sy, ang)
                 if alpha < 0.999:
                     im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
