@@ -62,8 +62,10 @@ def main(path):
             chunk = jobs[i:i + BATCH]
             best = [(-99.0, None, None)] * len(chunk)
             for take in range(TAKES):
+                # Obergrenze ~2x erwartete Länge (12 Token/s, ~14 Zeichen/s): verhindert endloses Weitersprechen auf der CPU
+                cap = int(12 * max(len(j["text"]) for j in chunk) / 7) + 60
                 wavs, sr = m.generate_voice_clone(text=[j["text"] for j in chunk], language=["German"] * len(chunk),
-                                                  voice_clone_prompt=prompts[sp], **GEN)
+                                                  voice_clone_prompt=prompts[sp], max_new_tokens=cap, **GEN)
                 for k, (j, w) in enumerate(zip(chunk, wavs)):
                     sc = clarity(w, sr, j["text"])
                     if sc > best[k][0]: best[k] = (sc, w, sr)
