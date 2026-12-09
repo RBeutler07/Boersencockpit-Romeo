@@ -38,7 +38,7 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
 - `handy_seite.py`: baut `handy/index.html` + `handy/video.mp4`; das wird als private Claude-Artifact-Seite
   neu veröffentlicht (Slug/Version in `handy/artifact.json`), damit der Nutzer das Video am Handy anschauen kann.
 - Automatik: geplante Aufgabe "Börsencockpit – Video am Morgen" läuft in der **Claude-Cloud** (PC darf aus sein),
-  Di–Sa ab 03:00 Zürich, damit das Video vor 06:00 fertig ist – immer mit 60 fps.
+  Di–Sa ab 02:00 Zürich, damit das Video vor 06:00 fertig ist – immer mit 60 fps.
 - Stimme: `qwen_speak.py` spricht jeden Satz 2× mit ruhigen Einstellungen und nimmt die sauberere Aufnahme
   (`QWEN_TAKES=1` schaltet das ab). So klingt die Cloud-CPU-Version wie die PC-Version vom 4.12.
 
