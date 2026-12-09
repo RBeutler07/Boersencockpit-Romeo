@@ -198,3 +198,22 @@ Daimler Truck = Daimler Track
 Rating = Rejting
 Ratings = Rejtings
 Infineon = Infinni-on
+
+# 09.12.2026
+CrowdStrike = Kraud-Streik
+Fortinet = Forti-nett
+Palo Alto = Palo Alto
+Cybersecurity = Saiber-Sekjuriti
+Tigress = Taigres
+Argus = Argus
+JPMorgan = Dschei Pii Morgan
+RBC = Ar Bi Si
+BASF = Be A Es Eff
+Overweight = Ouwer-weit
+Hensoldt = Hensolt
+Logitech = Lodschitek
+Givaudan = Schiwodan
+Alcon = Alkon
+Warsh = Worsch
+Tokyo Electron = Tokio Elektron
+Nikkei = Nikkei
