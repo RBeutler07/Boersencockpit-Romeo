@@ -217,3 +217,10 @@ Alcon = Alkon
 Warsh = Worsch
 Tokyo Electron = Tokio Elektron
 Nikkei = Nikkei
+# 09.12.: Wunsch des Nutzers – JPMorgan und Security englisch aussprechen
+JPMorgan = Dschej-Pii Moor-gen
+JP Morgan = Dschej-Pii Moor-gen
+JPMorgan Chase = Dschej-Pii Moor-gen Tschejs
+Security = Sikjuu-riti
+Cybersecurity = Saiber-Sikjuu-riti
+Cyber-Security = Saiber-Sikjuu-riti
