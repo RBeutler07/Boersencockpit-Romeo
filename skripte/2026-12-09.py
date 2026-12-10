@@ -5,8 +5,8 @@ HOOK = dict(top="MITTWOCH, 9. DEZEMBER 2026", title=["FED ERHÖHT ZINS", "& MICR
 
 CHIPS = [("Halbleiter-Index", 3.29), ("Micron", 11.13), ("Nvidia", 2.28), ("SK Hynix", 4.73)]
 MOVERS = [("S&P 500", 0.01), ("AeroVironment", 33.84), ("Chewy", 28.25), ("Petco", -24.26), ("Microsoft", -3.98)]
-DAX = [("DAX", 0.84), ("MTU", 4.3), ("Airbus", 2.3), ("Rheinmetall", 2.4), ("Symrise", -1.83)]
-SMI = [("SMI", 0.0), ("Sika", 1.58), ("Amrize", 1.56), ("UBS", 1.27), ("Nestlé", -0.8)]
+DAX = [("DAX", 0.84, "kein-logo"), ("MTU", 4.3, "kein-logo"), ("Airbus", 2.3), ("Rheinmetall", 2.4), ("Symrise", -1.83)]
+SMI = [("SMI", 0.0, "kein-logo"), ("Sika", 1.58), ("Amrize", 1.56), ("UBS", 1.27), ("Nestlé", -0.8)]
 FOKUS_UP = ["CHIP-AKTIEN", "RÜSTUNG"]
 FOKUS_DOWN = ["SOFTWARE", "ZINSSENSIBLE WERTE"]
 
