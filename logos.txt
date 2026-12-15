@@ -78,3 +78,6 @@ Occidental = OXY
 American Airlines = AAL
 United Airlines = UAL
 GameStop = GME
+# 15.12.: neue Firmen
+Marvell = MRVL
+Bayer = BAYRY

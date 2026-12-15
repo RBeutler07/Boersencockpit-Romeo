@@ -275,3 +275,10 @@ Bank of Japan = Bänk off Dschäpän
 Hyperscaler = Haiper-skeiler
 Chips = Tschipps
 Chip = Tschipp
+# 15.12.: neue Namen
+Intel = Intell
+Marvell = Marr-well
+Bristol Myers = Bristol Maiers
+Bank of America = Bänk off Ämerika
+Cloud = Klaud
+Zurich = Zürich
