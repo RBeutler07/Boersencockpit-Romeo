@@ -81,3 +81,8 @@ GameStop = GME
 # 15.12.: neue Firmen
 Marvell = MRVL
 Bayer = BAYRY
+# 16.12.: neue Firmen
+Cloudflare = NET
+adidas = si:adidas
+Puma = si:puma
+Zalando = si:zalando

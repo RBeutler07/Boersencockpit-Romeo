@@ -282,3 +282,15 @@ Bristol Myers = Bristol Maiers
 Bank of America = Bänk off Ämerika
 Cloud = Klaud
 Zurich = Zürich
+# 16.12.: neue Namen
+Cloudflare = Klaud-fläär
+Holcim = Holzim
+Richemont = Rischmong
+ASML = A Es Em El
+Heidelberg Materials = Heidelberg Matiirials
+Nordex = Nordex
+SGS = Es Ge Es
+ABB = A B B
+ZEW = Zett E We
+Kospi = Kosspi
+Rio Tinto = Rio Tinto
