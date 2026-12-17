@@ -294,3 +294,7 @@ ABB = A B B
 ZEW = Zett E We
 Kospi = Kosspi
 Rio Tinto = Rio Tinto
+# 16.12.: neue Namen
+EssilorLuxottica = Essilor Luxottika
+Galderma = Galderma
+Secunet = Sekjunet
