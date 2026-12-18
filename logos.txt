@@ -86,3 +86,7 @@ Cloudflare = NET
 adidas = si:adidas
 Puma = si:puma
 Zalando = si:zalando
+# 17.12.: neue Firmen
+Seagate = STX
+Moderna = MRNA
+Hermès = si:hermes

@@ -298,3 +298,14 @@ Rio Tinto = Rio Tinto
 EssilorLuxottica = Essilor Luxottika
 Galderma = Galderma
 Secunet = Sekjunet
+# 17.12.: neue Namen
+Arm = Arm
+Seagate = Sii-geit
+Moderna = Moderna
+Hermès = Ärmäss
+LVMH = El Fau Em Asch
+Aumovio = Aumovio
+Market-Perform = Markett-Perform
+MPCM = Em Pe Ze Em
+UBS = U Be Es
+Lagarde = Lagard
