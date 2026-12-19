@@ -316,3 +316,9 @@ TKMS = Te Ka Em Es
 Aixtron = Eixtron
 CMC Markets = Ze Em Ze Marketts
 Melrose = Mellrous
+# 19.12.: Wunsch des Nutzers – JPMorgan und Nike englisch aussprechen (ersetzt die Einträge weiter oben)
+JPMorgan = Dschej Pii Morgen
+JP Morgan = Dschej Pii Morgen
+J.P. Morgan = Dschej Pii Morgen
+JPMorgan Chase = Dschej Pii Morgen Tschejs
+Nike = Nai-kii
