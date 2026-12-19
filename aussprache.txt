@@ -309,3 +309,10 @@ Market-Perform = Markett-Perform
 MPCM = Em Pe Ze Em
 UBS = U Be Es
 Lagarde = Lagard
+# 18.12.: neue Namen
+Nike = Naiki
+Sector Perform = Sektor Perform
+TKMS = Te Ka Em Es
+Aixtron = Eixtron
+CMC Markets = Ze Em Ze Marketts
+Melrose = Mellrous

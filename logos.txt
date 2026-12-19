@@ -90,3 +90,6 @@ Zalando = si:zalando
 Seagate = STX
 Moderna = MRNA
 Hermès = si:hermes
+# 18.12.: neue Firmen
+Nike = NKE
+Stellantis = STLA
