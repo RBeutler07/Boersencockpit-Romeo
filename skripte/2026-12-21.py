@@ -20,7 +20,7 @@ SEGMENTS = [
     dict(say="Guten Morgen! Die Santa-Rally rollt an, der S&P 500 steigt den vierten Tag in Folge!"),
     dict(say="Hier ist der Bulle mit dem Börsencockpit. Das war am Montag los."),
   ]),
-  dict(speaker="bulle", bg="boerse", img="new york stock exchange christmas tree", lines=[
+  dict(speaker="bulle", bg="boerse", img="wall street new york", lines=[
     dict(say="Der S&P 500 stieg um null Komma sechs sechs Prozent.", show="S&P 500: +0,66 % auf 7'349,16",
          vis=dict(tickers=US[:1]), pose="thumb_up"),
     dict(say="Der Nasdaq legte null Komma fünf zwei Prozent zu.", show="Nasdaq Composite: +0,52 % auf 25'017,28",
@@ -28,7 +28,7 @@ SEGMENTS = [
     dict(say="Und der Dow Jones plus null Komma vier fünf Prozent.", show="Dow Jones: +0,45 % auf 49'799,83",
          vis=dict(tickers=US)),
   ]),
-  dict(speaker="bulle", bg="chip", img="data center servers", particles="bits", lines=[
+  dict(speaker="bulle", bg="chip", img="computer chip", particles="bits", lines=[
     dict(say="Alphabet gewann zwei Komma sieben Prozent. Das neue KI-Modell Gemini Helium bekam gute Kritiken.",
          show="Alphabet A +2,7 % · KI-Modell Gemini Helium",
          vis=dict(tickers=TECH[:2]), pose="thumb_up"),
@@ -36,14 +36,14 @@ SEGMENTS = [
          show="General Motors +7,4 % · Ford +5,4 %",
          vis=dict(tickers=TECH[:4])),
   ]),
-  dict(speaker="baer", bg="chip", img="data center servers", lines=[
+  dict(speaker="baer", bg="chip", img="computer chip", lines=[
     dict(say="Moment, Bulle! Anthropic kam auch neu in den Index und fiel um vier Komma zwei Prozent.",
          show="Anthropic −4,2 % am Tag der Aufnahme in den Nasdaq 100",
          vis=dict(tickers=TECH), pose="thumb_down"),
     dict(say="Nach fünf Rekorden nahmen Anleger Gewinne mit. Dazu kam Kritik, weil die Firma den Zugang für Forscher einschränkt.",
          vis=dict(logo="Anthropic", head="ANTHROPIC: GEWINNMITNAHMEN", pct=-4.2), pose="magnifier"),
   ]),
-  dict(speaker="baer", bg="fed", img="united states capitol", lines=[
+  dict(speaker="baer", bg="fed", img="treasury building washington", lines=[
     dict(say="Und Washington macht Ernst: Der Kongress will starke KI-Chips von China fernhalten. Dreihunderteinunddreissig zu null Stimmen!",
          show="US-Repräsentantenhaus: 331 zu 0 für Chip-Exportgesetze",
          vis=dict(icon="chip", head="CHIP-GESETZE: 331 ZU 0", sub="Es fehlt Trumps Unterschrift", style="red"), pose="gavel"),
@@ -51,10 +51,10 @@ SEGMENTS = [
          show="Nvidia +0,2 % · Micron −1,5 % · KLA −3,8 %",
          vis=dict(tickers=CHIPS), pose="chip"),
   ]),
-  dict(speaker="baer", bg="coins", img="bitcoin coins", particles="coins", lines=[
+  dict(speaker="baer", bg="coins", img="oil refinery", particles="coins", lines=[
     dict(say="Die Rendite der zehnjährigen US-Anleihen stieg auf fünf Komma null eins Prozent. Öl kostet gut neunzig Dollar.",
          show="US-Anleihen 10 J.: 5,01 % · Brent gut 90 $",
-         vis=dict(icon="percent", head="US-ZINS 10 JAHRE: 5,01 %", sub="BRENT GUT 90 $", arrow="up", style="gold"), pose="barrel"),
+         vis=dict(icon="percent", head="US-ZINS: 5,01 %", sub="10 JAHRE · BRENT GUT 90 $", arrow="up", style="gold"), pose="barrel"),
     dict(say="Und Bitcoin rutschte um knapp drei Prozent auf rund fünfundvierzigtausend Dollar.",
          show="Bitcoin ≈ 45'000 $ · knapp −3 % in 24 Stunden",
          vis=dict(icon="bitcoin", head="BITCOIN ≈ 45'000 $", sub="knapp −3 % in 24 Stunden", arrow="down", style="red"), pose="coin"),
@@ -84,7 +84,7 @@ SEGMENTS = [
          vis=dict(tickers=SMI), pose="thumb_up"),
   ]),
   # ---------- WAS SAGEN DIE BANKEN? (nur Zitate mit Quelle, alle dpa-AFX Analyser 21.12.2026) ----------
-  dict(speaker="bulle", bg="city", img="bank building", lines=[
+  dict(speaker="bulle", bg="city", img="stock exchange building", lines=[
     dict(say="Und was sagen die Banken?", vis=dict(icon="magnifier", head="WAS SAGEN DIE BANKEN?")),
     dict(say="Jefferies bleibt bei Siemens Energy auf Kaufen. Ziel zweihundertzehn Euro. Die Auftragslage sei stark.",
          show="Jefferies: Siemens Energy Buy, Ziel 210 €",
@@ -96,7 +96,7 @@ SEGMENTS = [
          show="Goldman Sachs: Knorr-Bremse Buy, Ziel 120 € (vorher 117 €)",
          vis=dict(icon="chart_up", head="KNORR-BREMSE: KAUFEN", sub="GOLDMAN · ZIEL 120 €", style="green")),
   ]),
-  dict(speaker="baer", bg="city", img="semiconductor wafer", lines=[
+  dict(speaker="baer", bg="city", img="microchip macro", lines=[
     dict(say="Jetzt meine! Die DZ Bank bleibt bei Suss Microtec auf Verkaufen. Fairer Wert neununddreissig Euro fünfzig, vorher zweiundsiebzig.",
          show="DZ Bank: Suss Microtec Verkaufen, fairer Wert 39,50 € (vorher 72 €)",
          vis=dict(icon="chart_down", head="SUSS MICROTEC: VERKAUFEN", sub="DZ BANK · FAIRER WERT 39,50 €", style="red")),
@@ -105,14 +105,14 @@ SEGMENTS = [
          vis=dict(logo="JPMorgan", head="JPMORGAN: HALTEN", sub="JEFFERIES · ZIEL 315 $", style="navy")),
   ]),
   # ---------- AUSBLICK: Was heisst das für heute? (Szenarien, keine Empfehlung) ----------
-  dict(speaker="bulle", bg="fed", img="stock market screen", lines=[
+  dict(speaker="bulle", bg="fed", img="business people office", lines=[
     dict(say="Und was heisst das für heute?", vis=dict(icon="magnifier", head="WAS HEISST DAS FÜR HEUTE?")),
     dict(say="Laut CMC Markets könnte es eine kleine Weihnachtsrally geben. Der DAX bleibt damit im Fokus.",
          vis=dict(head="HEUTE IM FOKUS", watch=dict(up=FOKUS_UP[:1], down=[]))),
     dict(say="Auch Lkw-Hersteller könnten gefragt bleiben, wegen der neuen Abgasregeln in den USA.",
          vis=dict(head="HEUTE IM FOKUS", watch=dict(up=FOKUS_UP, down=[]))),
   ]),
-  dict(speaker="baer", bg="fed", img="calendar", lines=[
+  dict(speaker="baer", bg="fed", img="wall street sign", lines=[
     dict(say="In Asien ging es heute früh gemischt los, der Nikkei gab leicht nach.",
          show="Asien Dienstag früh: Nikkei −0,2 %, Kospi −0,6 %",
          vis=dict(icon="globe", head="ASIEN: GEMISCHTER START", sub="Dienstag früh", style="navy"), pose="open"),

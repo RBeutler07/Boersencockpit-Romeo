@@ -48,7 +48,7 @@ def search(query, n=8):
             res = json.load(urllib.request.urlopen(urllib.request.Request(
                 "https://api.openverse.org/v1/images/?" + q, headers=UA), timeout=30))["results"]
         except Exception as e:
-            print("  Bildsuche fehlgeschlagen:", query, e); res = []
+            print("  Bildsuche fehlgeschlagen:", query, e); return []   # Fehler (z.B. 429) nicht als "keine Bilder" merken
         for r in res:
             if len(meta) >= n: break
             if (r.get("width") or 0) < 900 or r.get("license") not in LICENSES: continue
