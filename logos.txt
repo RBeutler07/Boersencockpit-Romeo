@@ -93,3 +93,7 @@ Hermès = si:hermes
 # 18.12.: neue Firmen
 Nike = NKE
 Stellantis = STLA
+# 21.12.: neue Firmen
+General Motors = GM
+Ford = F
+KLA = KLAC

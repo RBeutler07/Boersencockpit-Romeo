@@ -322,3 +322,13 @@ JP Morgan = Dschej Pii Morgen
 J.P. Morgan = Dschej Pii Morgen
 JPMorgan Chase = Dschej Pii Morgen Tschejs
 Nike = Nai-kii
+# 22.12.: neue Namen
+General Motors = Dschennerel Motors
+Ford = Ford
+KLA = Ka El A
+Gemini Helium = Dschemmini Helium
+Suss Microtec = Süss Maikro-teck
+Thyssenkrupp = Tüssen-krupp
+Traton = Traton
+Santa-Rally = Ssänta-Rälli
+DZ Bank = De Zett Bank
