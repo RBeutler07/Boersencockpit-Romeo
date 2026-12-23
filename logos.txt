@@ -97,3 +97,11 @@ Stellantis = STLA
 General Motors = GM
 Ford = F
 KLA = KLAC
+# 23.12.: neue Firmen
+Lam Research = LRCX
+Applied Materials = AMAT
+Xerox = XRX
+Gilead = GILD
+Flowers Foods = FLO
+Cadence = CDNS
+Commerzbank = si:commerzbank

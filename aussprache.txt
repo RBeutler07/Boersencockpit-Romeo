@@ -332,3 +332,16 @@ Thyssenkrupp = Tüssen-krupp
 Traton = Traton
 Santa-Rally = Ssänta-Rälli
 DZ Bank = De Zett Bank
+# 23.12.: neue Namen
+Lam Research = Lämm Rissörtsch
+Applied Materials = Äpplaid Matiirials
+Xerox = Siirocks
+Gilead = Gilliäd
+Sandoz = Sandos
+BKW = B K W
+Munich Re = Mjunik Rih
+Meditec = Medi-teck
+Paul Singer = Pohl Singer
+Futures = Fjutschers
+IG = I G
+Hormus = Hormus
