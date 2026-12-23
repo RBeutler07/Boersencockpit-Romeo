@@ -64,7 +64,7 @@ SEGMENTS = [
          vis=dict(tickers=DAX[:1]), pose="thumb_up"),
     dict(say="Gefragt waren die Verlierer des Jahres, die Autos. Mercedes plus zwei Komma sechs, BMW plus zwei Komma zwei Prozent.",
          show="Mercedes +2,6 % · BMW +2,2 % · Volkswagen +1,8 %",
-         vis=dict(tickers=DAX)),
+         vis=dict(tickers=DAX), pose="thumb_up"),
   ]),
   dict(speaker="bulle", bg="alps", img="zurich", lines=[
     dict(say="In Zürich stieg der SMI um null Komma sieben acht Prozent. Vierter Gewinntag in Folge!",
