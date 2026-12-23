@@ -7,7 +7,7 @@ HOOK = dict(top="DIENSTAG, 22. DEZEMBER 2026", title=["CHIP-SCHOCK", "AN DER BÖ
 US = [("S&P 500", -0.42), ("NASDAQ", -1.08), ("DOW JONES", -0.04)]
 CHIPS = [("Nvidia", -4.6), ("AMD", -5.8), ("Marvell", -7.64), ("Intel", -3.93),
          ("Lam Research", -5.78), ("Applied Materials", -5.6), ("KLA", -5.88, "KLAC"), ("Micron", -3.26)]
-GEWINNER = [("Xerox", 17.0), ("Gilead", 3.7), ("Chevron", 1.96), ("Strategy", 6.09)]
+GEWINNER = [("Xerox", 17.0)]
 DAX = [("DAX", 0.59, "kein-logo"), ("Mercedes", 2.56, "kein-logo"), ("BMW", 2.17, "si:bmw"),
        ("Volkswagen", 1.8), ("Daimler Truck", 2.33, "kein-logo"), ("Commerzbank", 2.12),
        ("Infineon", -2.25, "kein-logo"), ("SAP", -1.41)]
@@ -26,19 +26,14 @@ SEGMENTS = [
          show="S&P 500: −0,42 % auf 7'318,07",
          vis=dict(tickers=US[:1]), pose="thumb_down"),
     dict(say="Der Nasdaq verlor eins Komma null acht Prozent.", show="Nasdaq Composite: −1,08 % auf 24'745,98",
-         vis=dict(tickers=US[:2])),
-    dict(say="Der Dow Jones blieb fast stabil: minus null Komma null vier.", show="Dow Jones: −0,04 % auf 49'781,23",
-         vis=dict(tickers=US), pose="open"),
+         vis=dict(tickers=US)),
   ]),
   dict(speaker="baer", bg="chip", img="computer chip", particles="bits", lines=[
     dict(say="Der Auslöser: Der US-Kongress will starke KI-Chips von China fernhalten. Es fehlt nur noch Trumps Unterschrift.",
          vis=dict(icon="chip", head="CHIP-GESETZ GEGEN CHINA", sub="Es fehlt Trumps Unterschrift", style="red"), pose="gavel"),
     dict(say="Nvidia minus vier Komma sechs, AMD minus fünf Komma acht, Marvell sogar minus sieben Komma sechs Prozent.",
          show="Nvidia −4,6 % · AMD −5,8 % · Marvell −7,6 %",
-         vis=dict(tickers=CHIPS[:4]), pose="chip"),
-    dict(say="Die Ausrüster Lam Research, Applied Materials und KLA verloren je fast sechs Prozent.",
-         show="Lam Research −5,8 % · Applied Materials −5,6 % · KLA −5,9 %",
-         vis=dict(tickers=CHIPS), pose="thumb_down"),
+         vis=dict(tickers=CHIPS), pose="chip"),
     dict(say="Dazu senkte die Ratingagentur S&P die Kreditnote von Nvidia. Und China droht mit Gegenmassnahmen.",
          show="S&P: Nvidia von AA auf AA−, Ausblick negativ",
          vis=dict(logo="Nvidia", head="NVIDIA: NOTE GESENKT", sub="S&P · VON AA AUF AA−", style="red"), pose="magnifier"),
@@ -52,17 +47,11 @@ SEGMENTS = [
          vis=dict(tickers=GEWINNER[:1]), pose="thumb_up"),
     dict(say="Firmen drucken aus Angst vor KI-Hackern wieder wichtige Unterlagen aus. Papier ist das neue Passwort!",
          vis=dict(logo="Xerox", head="ZURÜCK ZUM PAPIER", sub="Angst vor KI-Hackern", style="green"), pose="paper"),
-    dict(say="Gilead gewann drei Komma sieben Prozent. Die USA haben seine neue Krebstherapie zugelassen.",
-         show="Gilead +3,7 % · FDA-Zulassung für Zelltherapie",
-         vis=dict(tickers=GEWINNER[:2]), pose="thumb_up"),
   ]),
   dict(speaker="baer", bg="coins", img="oil refinery", particles="coins", lines=[
     dict(say="Öl wurde deutlich teurer. Brent stieg um gut drei Prozent auf über dreiundneunzig Dollar, wegen Angriffen auf Tanker bei Hormus.",
          show="Brent +3,2 % auf 93,44 $ · fünfter Anstieg in Folge",
          vis=dict(icon="oil", head="BRENT: 93,44 $", sub="Angriffe auf Tanker bei Hormus", arrow="up", style="red"), pose="barrel"),
-    dict(say="Die Rendite der zehnjährigen US-Anleihen lag bei fünf Komma null zwei Prozent, Gold bei rund dreitausendsechshundert Dollar.",
-         show="US-Anleihen 10 J.: 5,02 % · Gold ≈ 3'600 $",
-         vis=dict(icon="percent", head="US-ZINS: 5,02 %", sub="10 JAHRE · GOLD RUND 3'600 $", style="gold"), pose="goldbar"),
   ]),
   dict(speaker="bulle", bg="coins", img="gold bars", particles="coins", lines=[
     dict(say="Und Bitcoin erholt sich! Heute früh rund siebenundvierzigtausendfünfhundert Dollar, nach etwa fünfundvierzigtausend am Montag.",
@@ -75,10 +64,7 @@ SEGMENTS = [
          vis=dict(tickers=DAX[:1]), pose="thumb_up"),
     dict(say="Gefragt waren die Verlierer des Jahres, die Autos. Mercedes plus zwei Komma sechs, BMW plus zwei Komma zwei Prozent.",
          show="Mercedes +2,6 % · BMW +2,2 % · Volkswagen +1,8 %",
-         vis=dict(tickers=DAX[:6])),
-    dict(say="Nur die Technik bremste: Infineon und SAP im Minus.",
-         show="Infineon −2,3 % · SAP −1,4 %",
-         vis=dict(tickers=DAX), pose="open"),
+         vis=dict(tickers=DAX)),
   ]),
   dict(speaker="bulle", bg="alps", img="zurich", lines=[
     dict(say="In Zürich stieg der SMI um null Komma sieben acht Prozent. Vierter Gewinntag in Folge!",
@@ -139,7 +125,7 @@ SEGMENTS = [
     dict(say="Das war das Börsencockpit. Der Bulle sagt: Ich drucke meinen Wunschzettel dieses Jahr auf Papier!", show="Das war das Börsencockpit."),
   ]),
   dict(speaker="baer", bg="outro", lines=[
-    dict(say="Und der Bär sagt: Chips gibt es bei mir nur noch aus Kartoffeln! Das ist keine Anlageberatung. Bis morgen früh.",
-         show="Und der Bär sagt: Chips nur noch aus Kartoffeln! Keine Anlageberatung. Bis morgen früh."),
+    dict(say="Und der Bär sagt: Meine Chips sind ab jetzt aus Kartoffeln! Das ist keine Anlageberatung. Bis morgen früh.",
+         show="Und der Bär sagt: Meine Chips sind ab jetzt aus Kartoffeln! Keine Anlageberatung. Bis morgen früh."),
   ]),
 ]
