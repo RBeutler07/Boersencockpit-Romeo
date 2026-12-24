@@ -42,7 +42,7 @@ SEGMENTS = [
   dict(speaker="baer", bg="fed", img="federal reserve building", lines=[
     dict(say="Moment, Bulle! Die Inflation nach PCE stieg in den USA auf drei Komma acht Prozent. Mehr als erwartet.",
          show="US-PCE-Preisindex November: +3,8 %",
-         vis=dict(icon="percent", head="US-INFLATION: 3,8 %", sub="PCE-Index · höher als erwartet", arrow="up", style="red"), pose="magnifier"),
+         vis=dict(icon="percent", head="US-INFLATION: 3,8 %", sub="PCE-Index · höher als erwartet", style="red"), pose="magnifier"),
     dict(say="Die Märkte rechnen für Januar grösstenteils mit einer weiteren Zinserhöhung. Das ist kein Geschenk!",
          vis=dict(icon="bank", head="JANUAR: ZINSEN RAUF?", sub="Am Markt weitgehend eingepreist", style="red"), pose="point"),
   ]),
@@ -70,7 +70,7 @@ SEGMENTS = [
          vis=dict(tickers=SMI[:1]), pose="thumb_up"),
     dict(say="Tagessieger war Holcim mit eins Komma acht Prozent. Nur Partners Group verlor ein wenig.",
          show="Holcim +1,8 % · Partners Group −0,3 %",
-         vis=dict(tickers=SMI)),
+         vis=dict(tickers=SMI), pose="thumb_up"),
     dict(say="Und Klingelnberg sprang um einundzwanzig Prozent. Der Maschinenbauer soll übernommen werden.",
          show="Klingelnberg +21 % auf 12.40 Fr. · Angebot 12.50 Fr.",
          vis=dict(icon="factory", head="KLINGELNBERG", sub="Übernahmeangebot: 12.50 Fr. je Aktie", pct=21.0, style="green"), pose="chart_up"),
