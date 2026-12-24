@@ -345,3 +345,14 @@ Paul Singer = Pohl Singer
 Futures = Fjutschers
 IG = I G
 Hormus = Hormus
+# 24.12.: neue Namen
+Super Micro = Super Maikro
+Coherent = Kohierent
+Western Digital = Western Didschitel
+Healthineers = Helsiniers
+Starship = Starschip
+Berenberg = Berenberg
+Klingelnberg = Klingelnberg
+Partners Group = Partners Gruup
+Lipkow = Lipko
+New York Times = Nju Jork Teims

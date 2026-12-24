@@ -105,3 +105,7 @@ Gilead = GILD
 Flowers Foods = FLO
 Cadence = CDNS
 Commerzbank = si:commerzbank
+# 24.12.: neue Firmen
+Super Micro = SMCI
+Coherent = COHR
+Western Digital = WDC
