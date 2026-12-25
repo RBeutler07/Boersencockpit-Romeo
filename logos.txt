@@ -109,3 +109,12 @@ Commerzbank = si:commerzbank
 Super Micro = SMCI
 Coherent = COHR
 Western Digital = WDC
+# 25.12.: neue Firmen
+Cisco = si:cisco
+American Express = AXP
+Teradyne = TER
+Nissan = si:nissan
+Honda = si:honda
+GFL Environmental = GFL
+Republic Services = RSG
+KB Home = KBH
