@@ -43,11 +43,9 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
   (`QWEN_TAKES=1` schaltet das ab). So klingt die Cloud-CPU-Version wie die PC-Version vom 4.12.
 
 ## Tagesablauf (wenn du mit "Mach das Börsencockpit für heute" gestartet wirst)
-0. **Weckrufe stellen (allererster Schritt, vor `setup_cloud.sh`):** Am 25.12.2026 stand der Cloud-Rechner von 02:03 bis
-   14:14 still, das Video kam zu spät. Darum im geplanten Nachtlauf zuerst mit `send_later` (Claude_Code_Remote) drei
-   Nachrichten an die eigene Sitzung planen, in 30, 75 und 120 Minuten: "Weckruf Börsencockpit: Prüfe, wo der Lauf steht,
-   und mach dort weiter. Ist das Video schon veröffentlicht, nichts tun." Die IDs merken und nach der Veröffentlichung
-   die übrigen mit `delete_trigger` löschen. Kommt ein Weckruf, während alles läuft: weitermachen, nichts neu starten.
+0. **Nichts aufrufen, was eine Freigabe braucht:** Im Nachtlauf schläft der Nutzer, jede Rückfrage hält den ganzen Lauf an.
+   Darum keine Weckrufe mit `send_later`/`create_trigger` (Claude_Code_Remote) stellen: Am 26.12.2026 wartete der Lauf
+   deswegen von 02:02 bis 11:10 auf einen Klick. Direkt mit `setup_cloud.sh` anfangen.
 1. Bestimme den letzten Handelstag (Montag → Freitag davor). Datum im Format JJJJ-MM-TT.
 2. **Recherche im Web**, nur seriöse Quellen: cash.ch, finanzen.ch/.net, dpa-AFX, AWP, Reuters, AP, CNBC,
    Bloomberg, WSJ, Nasdaq.com, Zacks, Euronews, Fool.com. Sammle **Schlusskurse mit Prozent**:
