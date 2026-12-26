@@ -47,6 +47,11 @@ Die Figur, die zum Gesamtmarkt passt, eröffnet. Die andere unterbricht mit eine
    Darum keine Weckrufe mit `send_later`/`create_trigger` (Claude_Code_Remote) stellen: Am 26.12.2026 wartete der Lauf
    deswegen von 02:02 bis 11:10 auf einen Klick. Direkt mit `setup_cloud.sh` anfangen.
 1. Bestimme den letzten Handelstag (Montag → Freitag davor). Datum im Format JJJJ-MM-TT.
+   **Feiertag → Wochenrückblick (Wunsch des Nutzers vom 26.12.2026, geht der Aufgabe vor):** Waren am Vortag (Mo–Fr) New York,
+   Frankfurt und Zürich alle geschlossen (z.B. 25.12., 1.1.), kein Tagesvideo wiederholen, sondern einen Wochenrückblick machen.
+   DAY = Datum des Feiertags. Inhalt: Wochenbilanz der Indizes (Prozent über die Woche, belegt), die 3–5 grössten Themen der
+   Woche mit Logo-Rastern, die wichtigsten Ratings der Woche (mit Datum), Ausblick auf die nächste Handelswoche mit Terminen.
+   Bei jeder Zahl klar sagen, ob sie für die Woche oder einen einzelnen Tag gilt. War nur ein Teil der Börsen zu: normales Tagesvideo.
 2. **Recherche im Web**, nur seriöse Quellen: cash.ch, finanzen.ch/.net, dpa-AFX, AWP, Reuters, AP, CNBC,
    Bloomberg, WSJ, Nasdaq.com, Zacks, Euronews, Fool.com. Sammle **Schlusskurse mit Prozent**:
    - USA: S&P 500, Nasdaq Composite, Dow Jones
