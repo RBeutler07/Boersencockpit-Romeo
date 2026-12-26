@@ -371,3 +371,7 @@ GFL Environmental = Dschi Eff Ell Enweironmentel
 Republic Services = Ripablik Sörwissis
 KB Home = Käi Bi Houm
 EuroStoxx = Euro Stocks
+
+# 26.12.: neue Namen (Wochenrückblick)
+Disney = Disni
+Elliott = Elliett
