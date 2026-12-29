@@ -375,3 +375,13 @@ EuroStoxx = Euro Stocks
 # 26.12.: neue Namen (Wochenrückblick)
 Disney = Disni
 Elliott = Elliett
+
+# 28.12.: neue Namen
+Norwegian Cruise Line = Norwiidschen Kruus Lein
+Ulta Beauty = Alta Bjuti
+Chagee = Tschaadschi
+CLSA = C L S A
+StoneX = Stoun Ex
+Dave = Deiw
+Goosehead = Guushedd
+Freedom Broker = Friidem Brouker

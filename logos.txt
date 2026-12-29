@@ -118,3 +118,9 @@ Honda = si:honda
 GFL Environmental = GFL
 Republic Services = RSG
 KB Home = KBH
+# 28.12.: neue Firmen
+Norwegian Cruise Line = NCLH
+Ulta Beauty = ULTA
+Dave = DAVE
+Goosehead Insurance = GSHD
+Coca-Cola = KO
