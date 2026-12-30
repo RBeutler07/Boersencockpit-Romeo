@@ -124,3 +124,9 @@ Ulta Beauty = ULTA
 Dave = DAVE
 Goosehead Insurance = GSHD
 Coca-Cola = KO
+# 29.12.: neue Firmen
+IonQ = IONQ
+Ionis = IONS
+TechnipFMC = FTI
+Brink's = BCO
+Astera Labs = ALAB

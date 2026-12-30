@@ -385,3 +385,13 @@ StoneX = Stoun Ex
 Dave = Deiw
 Goosehead = Guushedd
 Freedom Broker = Friidem Brouker
+
+# 29.12.: neue Namen
+IonQ = Eion Kju
+Ionis = Eionis
+TechnipFMC = Teknip Eff Emm Ssi
+Brinks = Brinks
+BTIG = B T I G
+Kospi = Kospi
+Gemini = Dschemminei
+Astera Labs = Astera Läbs
