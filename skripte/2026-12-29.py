@@ -25,14 +25,14 @@ SEGMENTS = [
          show="Dow Jones −0,05 % · S&P 500 −0,34 % · Nasdaq Composite −0,61 %",
          vis=dict(tickers=US), pose="thumb_down"),
   ]),
-  dict(speaker="baer", bg="city", img="server room", lines=[
+  dict(speaker="baer", bg="city", img="microchip macro", lines=[
     dict(say="Alphabet war das Schlusslicht im Dow, mit minus eins Komma sechs Prozent.",
          show="Alphabet: −1,6 %",
          vis=dict(logo="Alphabet", head="ALPHABET NACH HACK", pct=-1.59), pose="chart_down"),
-    dict(say="Der Angriff war an Weihnachten. Betroffen sind zwei Modelle von Gemini vier. Nutzerdaten wurden laut Google nicht gestohlen.",
+    dict(say="Der Angriff war an Weihnachten. Betroffen sind zwei Modelle von Gemini vier. Google hat keine Hinweise, dass Nutzerdaten betroffen sind.",
          vis=dict(icon="news", head="CODE VON GEMINI 4 WEG", sub="Google: keine Hinweise auf Nutzerdaten", style="red"), pose="newspaper"),
   ]),
-  dict(speaker="bulle", bg="city", img="data center", lines=[
+  dict(speaker="bulle", bg="city", img="microchip macro", lines=[
     dict(say="Moment, Bär! Wo Hacker sind, braucht es Schlösser. Secunet sprang um sechs Komma acht Prozent. Fortinet, Cisco und CrowdStrike stiegen auch.",
          show="Secunet +6,8 % · Fortinet +2,6 % · Cisco +2,1 % · CrowdStrike +1,5 %",
          vis=dict(tickers=CYBER), pose="thumb_up"),
@@ -44,7 +44,7 @@ SEGMENTS = [
     dict(say="Der Grund: Die Angst, dass China auf das neue Chip-Gesetz der USA reagiert.",
          vis=dict(icon="chip", head="ANGST VOR CHINAS ANTWORT", sub="US-Gesetz bremst KI-Chips", style="red"), pose="magnifier"),
   ]),
-  dict(speaker="bulle", bg="city", img="vaccine laboratory", lines=[
+  dict(speaker="bulle", bg="city", img="office workers", lines=[
     dict(say="Aber Moderna jubelt! Plus sechs Komma neun Prozent. Ein Gericht hat eine Haftung von eins Komma drei Milliarden Dollar im Patentstreit gekippt.",
          show="Moderna: +6,9 % · Haftung von 1,3 Mrd. $ gekippt",
          vis=dict(logo="Moderna", head="MODERNA GEWINNT", sub="1,3 Mrd. $ Haftung gekippt", pct=6.9), pose="gavel"),
@@ -57,7 +57,7 @@ SEGMENTS = [
          show="DAX: +0,15 % auf 26'493,64",
          vis=dict(tickers=DAX), pose="thumb_up"),
   ]),
-  dict(speaker="baer", bg="alps", img="zurich", lines=[
+  dict(speaker="baer", bg="alps", img="matterhorn", lines=[
     dict(say="In Zürich ging es runter. Der SMI verlor null Komma vier Prozent, weil Roche, Novartis und Nestlé bremsten.",
          show="SMI: −0,40 % auf 15'106,60",
          vis=dict(tickers=SMI), pose="thumb_down"),
@@ -80,7 +80,7 @@ SEGMENTS = [
          show="TD Cowen: TechnipFMC Buy, Ziel 84 $ (vorher 85 $)",
          vis=dict(logo="TechnipFMC", head="TECHNIPFMC: KAUFEN", sub="TD COWEN · ZIEL 84 $", style="green")),
   ]),
-  dict(speaker="bulle", bg="city", img="office building glass", lines=[
+  dict(speaker="bulle", bg="city", img="business people office", lines=[
     dict(say="BTIG bleibt bei Coinbase auf Kaufen, senkt aber das Ziel von zweihundertvierzig auf hundertsiebzig Dollar.",
          show="BTIG: Coinbase Buy, Ziel 170 $ (vorher 240 $)",
          vis=dict(logo="Coinbase", head="COINBASE: KAUFEN", sub="BTIG · ZIEL 170 $", style="green")),
@@ -88,19 +88,19 @@ SEGMENTS = [
          show="Citigroup: Ionis Buy, Ziel 65 $ (vorher 100 $)",
          vis=dict(logo="Ionis", head="IONIS: KAUFEN", sub="CITIGROUP · ZIEL 65 $", style="green")),
   ]),
-  dict(speaker="baer", bg="city", img="bank building", lines=[
+  dict(speaker="baer", bg="city", img="wall street sign", lines=[
     dict(say="Kaufen sagen und das Ziel kürzen? Das nenne ich Mut! Jefferies bleibt bei der Bank JPMorgan auf Halten, Ziel dreihundertfünfzehn Dollar.",
          show="Jefferies: JPMorgan Hold, Ziel 315 $",
          vis=dict(logo="JPMorgan", head="JPMORGAN: HALTEN", sub="JEFFERIES · ZIEL 315 $", style="navy")),
   ]),
   # ---------- AUSBLICK (Szenarien, keine Empfehlung) ----------
-  dict(speaker="bulle", bg="fed", img="cyber security", lines=[
+  dict(speaker="bulle", bg="fed", img="computer chip", lines=[
     dict(say="Und was heisst das für heute? Nach dem Angriff auf Google könnten Aktien für Cybersicherheit im Fokus bleiben.",
          vis=dict(head="HEUTE IM FOKUS", watch=dict(up=FOKUS_UP[:1], down=[])), pose="point"),
     dict(say="Auch Rüstungsaktien haben sich zuletzt erholt. Hält das an, könnte der DAX am letzten Handelstag des Jahres den achten Gewinn schaffen.",
          vis=dict(head="HEUTE IM FOKUS", watch=dict(up=FOKUS_UP, down=[]))),
   ]),
-  dict(speaker="baer", bg="fed", img="seoul skyline", lines=[
+  dict(speaker="baer", bg="fed", img="treasury building washington", lines=[
     dict(say="Die Risiken: In Südkorea fiel der Kospi heute früh um fast zwei Prozent. Das könnte auch Chip-Aktien in Europa drücken. Die US-Futures treten auf der Stelle.",
          show="Kospi: rund −1,8 % (früh) · US-Futures kaum verändert",
          vis=dict(head="HEUTE IM FOKUS", watch=dict(up=FOKUS_UP, down=FOKUS_DOWN[:1])), pose="chart_down"),
