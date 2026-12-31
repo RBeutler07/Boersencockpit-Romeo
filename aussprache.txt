@@ -395,3 +395,13 @@ BTIG = B T I G
 Kospi = Kospi
 Gemini = Dschemminei
 Astera Labs = Astera Läbs
+
+# 30.12.: neue Namen
+Rubrik = Rubrik
+BlackBerry = Bläckberri
+Okta = Okta
+Abbott = Äbbett
+Hensoldt = Hensolt
+MakeMyTrip = Mäik Mai Tripp
+Baird = Bährd
+Medicare = Meddi-kähr

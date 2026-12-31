@@ -130,3 +130,8 @@ Ionis = IONS
 TechnipFMC = FTI
 Brink's = BCO
 Astera Labs = ALAB
+# 30.12.: neue Firmen
+Abbott = ABT
+BlackBerry = BB
+Home Depot = HD
+Caterpillar = CAT
