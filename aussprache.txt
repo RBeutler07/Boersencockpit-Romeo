@@ -405,3 +405,15 @@ Hensoldt = Hensolt
 MakeMyTrip = Mäik Mai Tripp
 Baird = Bährd
 Medicare = Meddi-kähr
+
+# 31.12.: neue Namen
+Freeport-McMoRan = Friiport Mäckmoränn
+Southern Copper = Sassern Kopper
+Delta Air Lines = Delta Ärleins
+Carnival = Karniwell
+Bunge = Bange
+Quantinuum = Kwantinjum
+Pinnacle West = Pinnäckel West
+ADM = A D M
+CICC = C I C C
+Sandisk = Sändisk

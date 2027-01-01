@@ -135,3 +135,13 @@ Abbott = ABT
 BlackBerry = BB
 Home Depot = HD
 Caterpillar = CAT
+# 31.12.: neue Firmen
+Freeport-McMoRan = FCX
+Southern Copper = SCCO
+Delta Air Lines = DAL
+Carnival = CCL
+Bunge = BG
+Quantinuum = QNT
+Pinnacle West = PNW
+ADM = ADM
+Sandisk = SNDK
