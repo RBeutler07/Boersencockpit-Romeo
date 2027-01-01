@@ -37,6 +37,7 @@ def resolve(name_or_key):
     """Name aus dem Skript → Logo-Schlüssel (oder None)."""
     if not name_or_key: return None
     s = name_or_key.strip()
+    if s == "BYD": return None   # US-Ticker BYD = Boyd Gaming, nicht der Autobauer BYD
     if s.startswith("si:") or re.fullmatch(r"[A-Z0-9.\-]{1,6}", s): return s
     return load_map().get(s.lower())
 

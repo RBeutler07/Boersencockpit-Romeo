@@ -80,7 +80,7 @@ SEGMENTS = [
          vis=dict(logo="Pinnacle West", head="PINNACLE WEST: KAUFEN", sub="BANK OF AMERICA · ZIEL 115 $", style="green")),
     dict(say="Und die chinesische Bank CICC bestätigt den Autobauer BYD mit Outperform, Ziel fünfundachtzig Hongkong-Dollar.",
          show="CICC: BYD Outperform, Ziel 85 HK$",
-         vis=dict(logo="BYD", head="BYD: OUTPERFORM", sub="CICC · ZIEL 85 HK$", style="green")),
+         vis=dict(icon="car", head="BYD: OUTPERFORM", sub="CICC · ZIEL 85 HK$", style="green")),
   ]),
   dict(speaker="baer", bg="city", img="wheat field harvest", lines=[
     dict(say="So viel Grün? Ich bremse. Beim Agrarkonzern ADM startet Freedom Broker nur mit Halten, Ziel fünfundsechzig Dollar. Die Erholung stecke schon im Kurs.",
