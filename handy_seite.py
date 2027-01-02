@@ -31,6 +31,7 @@ def main(day):
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Börsencockpit</title>
+<meta name="claude:search" content="Börsen-Video des letzten Handelstags oder der Woche mit den Comicfiguren Bulle und Bär. Die Seite zeigt Datum, Titel und einen Videoplayer im Hochformat. Auch: tägliche Börsennews, Marktrückblick.">
 <style>
 /* VOICE: kurz, wie ein TV-Teletext am Morgen. IDEA: ein Handy-Bildschirm, der nur das Video zeigt.
    PICTURE: das Video selbst. COLOUR: tiefes Navy, gelbes Akzent-Wort. TYPE: Anton + Inter. LAYOUT: eine Spalte. */
