@@ -14,7 +14,7 @@ FOKUS_UP = ["ÖL-AKTIEN", "RÜSTUNG"]
 FOKUS_DOWN = ["AIRLINES", "CHIP-AKTIEN"]
 
 SEGMENTS = [
-  dict(speaker="baer", bg="hook", lines=[
+  dict(speaker="baer", bg="hook", img="oil refinery", lines=[
     dict(say="Die USA und Israel greifen den Iran wieder an! Das wird ein nervöser Börsenstart ins neue Jahr."),
     dict(say="Hier ist der Bär. Gestern war Neujahr, darum kommt heute der Wochenrückblick."),
   ]),
